@@ -1383,7 +1383,7 @@ class MineActivityData(_message.Message):
     def __init__(self, dig_point: _Optional[_Iterable[_Union[Point, _Mapping]]] = ..., map: _Optional[_Iterable[_Union[MineReward, _Mapping]]] = ..., id: _Optional[int] = ...) -> None: ...
 
 class AccountActivityUpdate(_message.Message):
-    __slots__ = ("mine_data", "rpg_data", "feed_data", "spot_data", "friend_gift_data", "upgrade_data", "gacha_data", "simulation_data", "combining_data", "village_data", "festival_data", "island_data", "story_data", "choose_up_data", "simulation_v2_data", "quest_crew_data", "shoot_data", "bingo_data", "snowball_data", "choose_group_up_data", "mmo_data", "activity_buff")
+    __slots__ = ("mine_data", "rpg_data", "feed_data", "spot_data", "friend_gift_data", "upgrade_data", "gacha_data", "simulation_data", "combining_data", "village_data", "festival_data", "island_data", "story_data", "choose_up_data", "simulation_v2_data", "quest_crew_data", "shoot_data", "bingo_data", "snowball_data", "choose_group_up_data", "mmo_data", "activity_buff", "work_shop_data")
     class ActivityBuffDataArrayDirty(_message.Message):
         __slots__ = ("dirty", "value")
         DIRTY_FIELD_NUMBER: _ClassVar[int]
@@ -1413,6 +1413,7 @@ class AccountActivityUpdate(_message.Message):
     CHOOSE_GROUP_UP_DATA_FIELD_NUMBER: _ClassVar[int]
     MMO_DATA_FIELD_NUMBER: _ClassVar[int]
     ACTIVITY_BUFF_FIELD_NUMBER: _ClassVar[int]
+    WORK_SHOP_DATA_FIELD_NUMBER: _ClassVar[int]
     mine_data: _containers.RepeatedCompositeFieldContainer[MineActivityData]
     rpg_data: _containers.RepeatedCompositeFieldContainer[RPGActivity]
     feed_data: _containers.RepeatedCompositeFieldContainer[ActivityFeedData]
@@ -1435,7 +1436,8 @@ class AccountActivityUpdate(_message.Message):
     choose_group_up_data: _containers.RepeatedCompositeFieldContainer[ActivityChooseGroupData]
     mmo_data: _containers.RepeatedCompositeFieldContainer[ActivityMMODataChanges]
     activity_buff: AccountActivityUpdate.ActivityBuffDataArrayDirty
-    def __init__(self, mine_data: _Optional[_Iterable[_Union[MineActivityData, _Mapping]]] = ..., rpg_data: _Optional[_Iterable[_Union[RPGActivity, _Mapping]]] = ..., feed_data: _Optional[_Iterable[_Union[ActivityFeedData, _Mapping]]] = ..., spot_data: _Optional[_Iterable[_Union[ActivitySpotData, _Mapping]]] = ..., friend_gift_data: _Optional[_Iterable[_Union[ActivityFriendGiftData, _Mapping]]] = ..., upgrade_data: _Optional[_Iterable[_Union[ActivityUpgradeData, _Mapping]]] = ..., gacha_data: _Optional[_Iterable[_Union[ActivityGachaUpdateData, _Mapping]]] = ..., simulation_data: _Optional[_Iterable[_Union[ActivitySimulationData, _Mapping]]] = ..., combining_data: _Optional[_Iterable[_Union[ActivityCombiningLQData, _Mapping]]] = ..., village_data: _Optional[_Iterable[_Union[ActivityVillageData, _Mapping]]] = ..., festival_data: _Optional[_Iterable[_Union[ActivityFestivalData, _Mapping]]] = ..., island_data: _Optional[_Iterable[_Union[ActivityIslandData, _Mapping]]] = ..., story_data: _Optional[_Iterable[_Union[ActivityStoryData, _Mapping]]] = ..., choose_up_data: _Optional[_Iterable[_Union[ActivityChooseUpData, _Mapping]]] = ..., simulation_v2_data: _Optional[_Iterable[_Union[SimulationV2Data, _Mapping]]] = ..., quest_crew_data: _Optional[_Iterable[_Union[ActivityQuestCrewChanges, _Mapping]]] = ..., shoot_data: _Optional[_Iterable[_Union[ActivityShootData, _Mapping]]] = ..., bingo_data: _Optional[_Iterable[_Union[ActivityBingoData, _Mapping]]] = ..., snowball_data: _Optional[_Iterable[_Union[ActivitySnowballValueChanges, _Mapping]]] = ..., choose_group_up_data: _Optional[_Iterable[_Union[ActivityChooseGroupData, _Mapping]]] = ..., mmo_data: _Optional[_Iterable[_Union[ActivityMMODataChanges, _Mapping]]] = ..., activity_buff: _Optional[_Union[AccountActivityUpdate.ActivityBuffDataArrayDirty, _Mapping]] = ...) -> None: ...
+    work_shop_data: _containers.RepeatedCompositeFieldContainer[ActivityMajWorkshopChanges]
+    def __init__(self, mine_data: _Optional[_Iterable[_Union[MineActivityData, _Mapping]]] = ..., rpg_data: _Optional[_Iterable[_Union[RPGActivity, _Mapping]]] = ..., feed_data: _Optional[_Iterable[_Union[ActivityFeedData, _Mapping]]] = ..., spot_data: _Optional[_Iterable[_Union[ActivitySpotData, _Mapping]]] = ..., friend_gift_data: _Optional[_Iterable[_Union[ActivityFriendGiftData, _Mapping]]] = ..., upgrade_data: _Optional[_Iterable[_Union[ActivityUpgradeData, _Mapping]]] = ..., gacha_data: _Optional[_Iterable[_Union[ActivityGachaUpdateData, _Mapping]]] = ..., simulation_data: _Optional[_Iterable[_Union[ActivitySimulationData, _Mapping]]] = ..., combining_data: _Optional[_Iterable[_Union[ActivityCombiningLQData, _Mapping]]] = ..., village_data: _Optional[_Iterable[_Union[ActivityVillageData, _Mapping]]] = ..., festival_data: _Optional[_Iterable[_Union[ActivityFestivalData, _Mapping]]] = ..., island_data: _Optional[_Iterable[_Union[ActivityIslandData, _Mapping]]] = ..., story_data: _Optional[_Iterable[_Union[ActivityStoryData, _Mapping]]] = ..., choose_up_data: _Optional[_Iterable[_Union[ActivityChooseUpData, _Mapping]]] = ..., simulation_v2_data: _Optional[_Iterable[_Union[SimulationV2Data, _Mapping]]] = ..., quest_crew_data: _Optional[_Iterable[_Union[ActivityQuestCrewChanges, _Mapping]]] = ..., shoot_data: _Optional[_Iterable[_Union[ActivityShootData, _Mapping]]] = ..., bingo_data: _Optional[_Iterable[_Union[ActivityBingoData, _Mapping]]] = ..., snowball_data: _Optional[_Iterable[_Union[ActivitySnowballValueChanges, _Mapping]]] = ..., choose_group_up_data: _Optional[_Iterable[_Union[ActivityChooseGroupData, _Mapping]]] = ..., mmo_data: _Optional[_Iterable[_Union[ActivityMMODataChanges, _Mapping]]] = ..., activity_buff: _Optional[_Union[AccountActivityUpdate.ActivityBuffDataArrayDirty, _Mapping]] = ..., work_shop_data: _Optional[_Iterable[_Union[ActivityMajWorkshopChanges, _Mapping]]] = ...) -> None: ...
 
 class ActivityCombiningWorkbench(_message.Message):
     __slots__ = ("craft_id", "pos")
@@ -4747,6 +4749,128 @@ class ActivityMajClubData(_message.Message):
     illustrated_book: ActivityMajClubIllustratedBookData
     def __init__(self, activity_id: _Optional[int] = ..., game: _Optional[_Union[ActivityMajClubGameData, _Mapping]] = ..., upgrade: _Optional[_Union[ActivityMajClubUpgradeData, _Mapping]] = ..., illustrated_book: _Optional[_Union[ActivityMajClubIllustratedBookData, _Mapping]] = ...) -> None: ...
 
+class ActivityMajWorkshopCraft(_message.Message):
+    __slots__ = ("id", "count")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    COUNT_FIELD_NUMBER: _ClassVar[int]
+    id: int
+    count: int
+    def __init__(self, id: _Optional[int] = ..., count: _Optional[int] = ...) -> None: ...
+
+class ActivityMajWorkshopGarden(_message.Message):
+    __slots__ = ("id", "last_collected_time")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    LAST_COLLECTED_TIME_FIELD_NUMBER: _ClassVar[int]
+    id: int
+    last_collected_time: int
+    def __init__(self, id: _Optional[int] = ..., last_collected_time: _Optional[int] = ...) -> None: ...
+
+class ActivityMajWorkshopOrder(_message.Message):
+    __slots__ = ("order_id", "id", "understood")
+    ORDER_ID_FIELD_NUMBER: _ClassVar[int]
+    ID_FIELD_NUMBER: _ClassVar[int]
+    UNDERSTOOD_FIELD_NUMBER: _ClassVar[int]
+    order_id: int
+    id: int
+    understood: bool
+    def __init__(self, order_id: _Optional[int] = ..., id: _Optional[int] = ..., understood: _Optional[bool] = ...) -> None: ...
+
+class ActivityMajWorkshopGameData(_message.Message):
+    __slots__ = ("level", "sell_bouns_count", "crafts", "gardens", "orders", "last_sell_bouns_time", "understood_order_ids", "selected_order_id")
+    LEVEL_FIELD_NUMBER: _ClassVar[int]
+    SELL_BOUNS_COUNT_FIELD_NUMBER: _ClassVar[int]
+    CRAFTS_FIELD_NUMBER: _ClassVar[int]
+    GARDENS_FIELD_NUMBER: _ClassVar[int]
+    ORDERS_FIELD_NUMBER: _ClassVar[int]
+    LAST_SELL_BOUNS_TIME_FIELD_NUMBER: _ClassVar[int]
+    UNDERSTOOD_ORDER_IDS_FIELD_NUMBER: _ClassVar[int]
+    SELECTED_ORDER_ID_FIELD_NUMBER: _ClassVar[int]
+    level: int
+    sell_bouns_count: int
+    crafts: _containers.RepeatedCompositeFieldContainer[ActivityMajWorkshopCraft]
+    gardens: _containers.RepeatedCompositeFieldContainer[ActivityMajWorkshopGarden]
+    orders: _containers.RepeatedCompositeFieldContainer[ActivityMajWorkshopOrder]
+    last_sell_bouns_time: int
+    understood_order_ids: _containers.RepeatedScalarFieldContainer[int]
+    selected_order_id: int
+    def __init__(self, level: _Optional[int] = ..., sell_bouns_count: _Optional[int] = ..., crafts: _Optional[_Iterable[_Union[ActivityMajWorkshopCraft, _Mapping]]] = ..., gardens: _Optional[_Iterable[_Union[ActivityMajWorkshopGarden, _Mapping]]] = ..., orders: _Optional[_Iterable[_Union[ActivityMajWorkshopOrder, _Mapping]]] = ..., last_sell_bouns_time: _Optional[int] = ..., understood_order_ids: _Optional[_Iterable[int]] = ..., selected_order_id: _Optional[int] = ...) -> None: ...
+
+class ActivityMajWorkshopIllustratedBook(_message.Message):
+    __slots__ = ("unlocked_craft_id", "have_read_craft_id")
+    UNLOCKED_CRAFT_ID_FIELD_NUMBER: _ClassVar[int]
+    HAVE_READ_CRAFT_ID_FIELD_NUMBER: _ClassVar[int]
+    unlocked_craft_id: _containers.RepeatedScalarFieldContainer[int]
+    have_read_craft_id: _containers.RepeatedScalarFieldContainer[int]
+    def __init__(self, unlocked_craft_id: _Optional[_Iterable[int]] = ..., have_read_craft_id: _Optional[_Iterable[int]] = ...) -> None: ...
+
+class ActivityMajWorkshopData(_message.Message):
+    __slots__ = ("activity_id", "game", "illustrated_book")
+    ACTIVITY_ID_FIELD_NUMBER: _ClassVar[int]
+    GAME_FIELD_NUMBER: _ClassVar[int]
+    ILLUSTRATED_BOOK_FIELD_NUMBER: _ClassVar[int]
+    activity_id: int
+    game: ActivityMajWorkshopGameData
+    illustrated_book: ActivityMajWorkshopIllustratedBook
+    def __init__(self, activity_id: _Optional[int] = ..., game: _Optional[_Union[ActivityMajWorkshopGameData, _Mapping]] = ..., illustrated_book: _Optional[_Union[ActivityMajWorkshopIllustratedBook, _Mapping]] = ...) -> None: ...
+
+class ActivityMajWorkshopCraftArrayDirty(_message.Message):
+    __slots__ = ("dirty", "value")
+    DIRTY_FIELD_NUMBER: _ClassVar[int]
+    VALUE_FIELD_NUMBER: _ClassVar[int]
+    dirty: bool
+    value: _containers.RepeatedCompositeFieldContainer[ActivityMajWorkshopCraft]
+    def __init__(self, dirty: _Optional[bool] = ..., value: _Optional[_Iterable[_Union[ActivityMajWorkshopCraft, _Mapping]]] = ...) -> None: ...
+
+class ActivityMajWorkshopGardenArrayDirty(_message.Message):
+    __slots__ = ("dirty", "value")
+    DIRTY_FIELD_NUMBER: _ClassVar[int]
+    VALUE_FIELD_NUMBER: _ClassVar[int]
+    dirty: bool
+    value: _containers.RepeatedCompositeFieldContainer[ActivityMajWorkshopGarden]
+    def __init__(self, dirty: _Optional[bool] = ..., value: _Optional[_Iterable[_Union[ActivityMajWorkshopGarden, _Mapping]]] = ...) -> None: ...
+
+class ActivityMajWorkshopOrderArrayDirty(_message.Message):
+    __slots__ = ("dirty", "value")
+    DIRTY_FIELD_NUMBER: _ClassVar[int]
+    VALUE_FIELD_NUMBER: _ClassVar[int]
+    dirty: bool
+    value: _containers.RepeatedCompositeFieldContainer[ActivityMajWorkshopOrder]
+    def __init__(self, dirty: _Optional[bool] = ..., value: _Optional[_Iterable[_Union[ActivityMajWorkshopOrder, _Mapping]]] = ...) -> None: ...
+
+class ActivityMajWorkshopGameDataChanges(_message.Message):
+    __slots__ = ("level", "sell_bouns_count", "crafts", "gardens", "orders", "selected_order_id")
+    LEVEL_FIELD_NUMBER: _ClassVar[int]
+    SELL_BOUNS_COUNT_FIELD_NUMBER: _ClassVar[int]
+    CRAFTS_FIELD_NUMBER: _ClassVar[int]
+    GARDENS_FIELD_NUMBER: _ClassVar[int]
+    ORDERS_FIELD_NUMBER: _ClassVar[int]
+    SELECTED_ORDER_ID_FIELD_NUMBER: _ClassVar[int]
+    level: UInt32Dirty
+    sell_bouns_count: UInt32Dirty
+    crafts: ActivityMajWorkshopCraftArrayDirty
+    gardens: ActivityMajWorkshopGardenArrayDirty
+    orders: ActivityMajWorkshopOrderArrayDirty
+    selected_order_id: UInt32Dirty
+    def __init__(self, level: _Optional[_Union[UInt32Dirty, _Mapping]] = ..., sell_bouns_count: _Optional[_Union[UInt32Dirty, _Mapping]] = ..., crafts: _Optional[_Union[ActivityMajWorkshopCraftArrayDirty, _Mapping]] = ..., gardens: _Optional[_Union[ActivityMajWorkshopGardenArrayDirty, _Mapping]] = ..., orders: _Optional[_Union[ActivityMajWorkshopOrderArrayDirty, _Mapping]] = ..., selected_order_id: _Optional[_Union[UInt32Dirty, _Mapping]] = ...) -> None: ...
+
+class ActivityMajWorkshopIllustratedBookChanges(_message.Message):
+    __slots__ = ("unlocked_craft_id", "have_read_craft_id")
+    UNLOCKED_CRAFT_ID_FIELD_NUMBER: _ClassVar[int]
+    HAVE_READ_CRAFT_ID_FIELD_NUMBER: _ClassVar[int]
+    unlocked_craft_id: UInt32ArrayDirty
+    have_read_craft_id: UInt32ArrayDirty
+    def __init__(self, unlocked_craft_id: _Optional[_Union[UInt32ArrayDirty, _Mapping]] = ..., have_read_craft_id: _Optional[_Union[UInt32ArrayDirty, _Mapping]] = ...) -> None: ...
+
+class ActivityMajWorkshopChanges(_message.Message):
+    __slots__ = ("game", "illustrated_book", "activity_id")
+    GAME_FIELD_NUMBER: _ClassVar[int]
+    ILLUSTRATED_BOOK_FIELD_NUMBER: _ClassVar[int]
+    ACTIVITY_ID_FIELD_NUMBER: _ClassVar[int]
+    game: ActivityMajWorkshopGameDataChanges
+    illustrated_book: ActivityMajWorkshopIllustratedBookChanges
+    activity_id: int
+    def __init__(self, game: _Optional[_Union[ActivityMajWorkshopGameDataChanges, _Mapping]] = ..., illustrated_book: _Optional[_Union[ActivityMajWorkshopIllustratedBookChanges, _Mapping]] = ..., activity_id: _Optional[int] = ...) -> None: ...
+
 class AmuletBadgeData(_message.Message):
     __slots__ = ("id", "uid", "store", "random")
     ID_FIELD_NUMBER: _ClassVar[int]
@@ -6519,7 +6643,7 @@ class HuleInfo(_message.Message):
     def __init__(self, hand: _Optional[_Iterable[str]] = ..., ming: _Optional[_Iterable[str]] = ..., hu_tile: _Optional[str] = ..., seat: _Optional[int] = ..., zimo: _Optional[bool] = ..., qinjia: _Optional[bool] = ..., liqi: _Optional[bool] = ..., doras: _Optional[_Iterable[str]] = ..., li_doras: _Optional[_Iterable[str]] = ..., yiman: _Optional[bool] = ..., count: _Optional[int] = ..., fans: _Optional[_Iterable[_Union[FanInfo, _Mapping]]] = ..., fu: _Optional[int] = ..., title: _Optional[str] = ..., point_rong: _Optional[int] = ..., point_zimo_qin: _Optional[int] = ..., point_zimo_xian: _Optional[int] = ..., title_id: _Optional[int] = ..., point_sum: _Optional[int] = ..., dadian: _Optional[int] = ..., baopai: _Optional[int] = ..., baopai_seats: _Optional[_Iterable[int]] = ..., lines: _Optional[_Iterable[str]] = ..., tianming_bonus: _Optional[int] = ..., baida_changed: _Optional[_Iterable[str]] = ..., hu_tile_baiDa_changed: _Optional[str] = ..., xia_ke_shang_coefficient: _Optional[int] = ...) -> None: ...
 
 class TingPaiInfo(_message.Message):
-    __slots__ = ("tile", "haveyi", "yiman", "count", "fu", "biao_dora_count", "yiman_zimo", "count_zimo", "fu_zimo")
+    __slots__ = ("tile", "haveyi", "yiman", "count", "fu", "biao_dora_count", "yiman_zimo", "count_zimo", "fu_zimo", "dora_count", "li_dora_count", "red_dora_count", "ying_count")
     TILE_FIELD_NUMBER: _ClassVar[int]
     HAVEYI_FIELD_NUMBER: _ClassVar[int]
     YIMAN_FIELD_NUMBER: _ClassVar[int]
@@ -6529,6 +6653,10 @@ class TingPaiInfo(_message.Message):
     YIMAN_ZIMO_FIELD_NUMBER: _ClassVar[int]
     COUNT_ZIMO_FIELD_NUMBER: _ClassVar[int]
     FU_ZIMO_FIELD_NUMBER: _ClassVar[int]
+    DORA_COUNT_FIELD_NUMBER: _ClassVar[int]
+    LI_DORA_COUNT_FIELD_NUMBER: _ClassVar[int]
+    RED_DORA_COUNT_FIELD_NUMBER: _ClassVar[int]
+    YING_COUNT_FIELD_NUMBER: _ClassVar[int]
     tile: str
     haveyi: bool
     yiman: bool
@@ -6538,7 +6666,11 @@ class TingPaiInfo(_message.Message):
     yiman_zimo: bool
     count_zimo: int
     fu_zimo: int
-    def __init__(self, tile: _Optional[str] = ..., haveyi: _Optional[bool] = ..., yiman: _Optional[bool] = ..., count: _Optional[int] = ..., fu: _Optional[int] = ..., biao_dora_count: _Optional[int] = ..., yiman_zimo: _Optional[bool] = ..., count_zimo: _Optional[int] = ..., fu_zimo: _Optional[int] = ...) -> None: ...
+    dora_count: int
+    li_dora_count: int
+    red_dora_count: int
+    ying_count: int
+    def __init__(self, tile: _Optional[str] = ..., haveyi: _Optional[bool] = ..., yiman: _Optional[bool] = ..., count: _Optional[int] = ..., fu: _Optional[int] = ..., biao_dora_count: _Optional[int] = ..., yiman_zimo: _Optional[bool] = ..., count_zimo: _Optional[int] = ..., fu_zimo: _Optional[int] = ..., dora_count: _Optional[int] = ..., li_dora_count: _Optional[int] = ..., red_dora_count: _Optional[int] = ..., ying_count: _Optional[int] = ...) -> None: ...
 
 class TingPaiDiscardInfo(_message.Message):
     __slots__ = ("tile", "zhenting", "infos")
@@ -10193,7 +10325,7 @@ class ResDoActivitySignIn(_message.Message):
     def __init__(self, error: _Optional[_Union[Error, _Mapping]] = ..., rewards: _Optional[_Iterable[_Union[ResDoActivitySignIn.RewardData, _Mapping]]] = ..., sign_in_count: _Optional[int] = ...) -> None: ...
 
 class ResCharacterInfo(_message.Message):
-    __slots__ = ("error", "characters", "skins", "main_character_id", "send_gift_count", "send_gift_limit", "finished_endings", "rewarded_endings", "character_sort", "hidden_characters", "other_character_sort")
+    __slots__ = ("error", "characters", "skins", "main_character_id", "send_gift_count", "send_gift_limit", "finished_endings", "rewarded_endings", "character_sort", "hidden_characters", "other_character_sort", "hidden_hands_view")
     ERROR_FIELD_NUMBER: _ClassVar[int]
     CHARACTERS_FIELD_NUMBER: _ClassVar[int]
     SKINS_FIELD_NUMBER: _ClassVar[int]
@@ -10205,6 +10337,7 @@ class ResCharacterInfo(_message.Message):
     CHARACTER_SORT_FIELD_NUMBER: _ClassVar[int]
     HIDDEN_CHARACTERS_FIELD_NUMBER: _ClassVar[int]
     OTHER_CHARACTER_SORT_FIELD_NUMBER: _ClassVar[int]
+    HIDDEN_HANDS_VIEW_FIELD_NUMBER: _ClassVar[int]
     error: Error
     characters: _containers.RepeatedCompositeFieldContainer[Character]
     skins: _containers.RepeatedScalarFieldContainer[int]
@@ -10216,7 +10349,8 @@ class ResCharacterInfo(_message.Message):
     character_sort: _containers.RepeatedScalarFieldContainer[int]
     hidden_characters: _containers.RepeatedScalarFieldContainer[int]
     other_character_sort: _containers.RepeatedScalarFieldContainer[int]
-    def __init__(self, error: _Optional[_Union[Error, _Mapping]] = ..., characters: _Optional[_Iterable[_Union[Character, _Mapping]]] = ..., skins: _Optional[_Iterable[int]] = ..., main_character_id: _Optional[int] = ..., send_gift_count: _Optional[int] = ..., send_gift_limit: _Optional[int] = ..., finished_endings: _Optional[_Iterable[int]] = ..., rewarded_endings: _Optional[_Iterable[int]] = ..., character_sort: _Optional[_Iterable[int]] = ..., hidden_characters: _Optional[_Iterable[int]] = ..., other_character_sort: _Optional[_Iterable[int]] = ...) -> None: ...
+    hidden_hands_view: _containers.RepeatedScalarFieldContainer[int]
+    def __init__(self, error: _Optional[_Union[Error, _Mapping]] = ..., characters: _Optional[_Iterable[_Union[Character, _Mapping]]] = ..., skins: _Optional[_Iterable[int]] = ..., main_character_id: _Optional[int] = ..., send_gift_count: _Optional[int] = ..., send_gift_limit: _Optional[int] = ..., finished_endings: _Optional[_Iterable[int]] = ..., rewarded_endings: _Optional[_Iterable[int]] = ..., character_sort: _Optional[_Iterable[int]] = ..., hidden_characters: _Optional[_Iterable[int]] = ..., other_character_sort: _Optional[_Iterable[int]] = ..., hidden_hands_view: _Optional[_Iterable[int]] = ...) -> None: ...
 
 class ReqUpdateCharacterSort(_message.Message):
     __slots__ = ("sort", "other_sort", "hidden_characters")
@@ -10265,6 +10399,20 @@ class ResSetHiddenCharacter(_message.Message):
     error: Error
     hidden_characters: _containers.RepeatedScalarFieldContainer[int]
     def __init__(self, error: _Optional[_Union[Error, _Mapping]] = ..., hidden_characters: _Optional[_Iterable[int]] = ...) -> None: ...
+
+class ReqSetHiddenHandsView(_message.Message):
+    __slots__ = ("hidden_hands_view",)
+    HIDDEN_HANDS_VIEW_FIELD_NUMBER: _ClassVar[int]
+    hidden_hands_view: _containers.RepeatedScalarFieldContainer[int]
+    def __init__(self, hidden_hands_view: _Optional[_Iterable[int]] = ...) -> None: ...
+
+class ResSetHiddenHandsView(_message.Message):
+    __slots__ = ("error", "hidden_hands_view")
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    HIDDEN_HANDS_VIEW_FIELD_NUMBER: _ClassVar[int]
+    error: Error
+    hidden_hands_view: _containers.RepeatedScalarFieldContainer[int]
+    def __init__(self, error: _Optional[_Union[Error, _Mapping]] = ..., hidden_hands_view: _Optional[_Iterable[int]] = ...) -> None: ...
 
 class ReqSendGiftToCharacter(_message.Message):
     __slots__ = ("character_id", "gifts")
@@ -14450,6 +14598,218 @@ class ResFetchRechargeInfo(_message.Message):
     recharged_list: _containers.RepeatedScalarFieldContainer[int]
     now: int
     def __init__(self, error: _Optional[_Union[Error, _Mapping]] = ..., time_range: _Optional[_Iterable[int]] = ..., recharged_list: _Optional[_Iterable[int]] = ..., now: _Optional[int] = ...) -> None: ...
+
+class ReqMajWorkshopActivityFetchData(_message.Message):
+    __slots__ = ("activity_id",)
+    ACTIVITY_ID_FIELD_NUMBER: _ClassVar[int]
+    activity_id: int
+    def __init__(self, activity_id: _Optional[int] = ...) -> None: ...
+
+class ResMajWorkshopActivityFetchData(_message.Message):
+    __slots__ = ("error", "data")
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    DATA_FIELD_NUMBER: _ClassVar[int]
+    error: Error
+    data: ActivityMajWorkshopData
+    def __init__(self, error: _Optional[_Union[Error, _Mapping]] = ..., data: _Optional[_Union[ActivityMajWorkshopData, _Mapping]] = ...) -> None: ...
+
+class ReqMajWorkshopActivityCollect(_message.Message):
+    __slots__ = ("activity_id", "garden_id")
+    ACTIVITY_ID_FIELD_NUMBER: _ClassVar[int]
+    GARDEN_ID_FIELD_NUMBER: _ClassVar[int]
+    activity_id: int
+    garden_id: int
+    def __init__(self, activity_id: _Optional[int] = ..., garden_id: _Optional[int] = ...) -> None: ...
+
+class ResMajWorkshopActivityCollect(_message.Message):
+    __slots__ = ("error", "changes")
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    CHANGES_FIELD_NUMBER: _ClassVar[int]
+    error: Error
+    changes: ActivityMajWorkshopChanges
+    def __init__(self, error: _Optional[_Union[Error, _Mapping]] = ..., changes: _Optional[_Union[ActivityMajWorkshopChanges, _Mapping]] = ...) -> None: ...
+
+class ReqMajWorkshopActivityGardenRestore(_message.Message):
+    __slots__ = ("activity_id", "garden_id")
+    ACTIVITY_ID_FIELD_NUMBER: _ClassVar[int]
+    GARDEN_ID_FIELD_NUMBER: _ClassVar[int]
+    activity_id: int
+    garden_id: int
+    def __init__(self, activity_id: _Optional[int] = ..., garden_id: _Optional[int] = ...) -> None: ...
+
+class ResMajWorkshopActivityGardenRestore(_message.Message):
+    __slots__ = ("error", "changes")
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    CHANGES_FIELD_NUMBER: _ClassVar[int]
+    error: Error
+    changes: ActivityMajWorkshopChanges
+    def __init__(self, error: _Optional[_Union[Error, _Mapping]] = ..., changes: _Optional[_Union[ActivityMajWorkshopChanges, _Mapping]] = ...) -> None: ...
+
+class ReqMajWorkshopActivityCraft(_message.Message):
+    __slots__ = ("activity_id", "crafts")
+    ACTIVITY_ID_FIELD_NUMBER: _ClassVar[int]
+    CRAFTS_FIELD_NUMBER: _ClassVar[int]
+    activity_id: int
+    crafts: _containers.RepeatedScalarFieldContainer[int]
+    def __init__(self, activity_id: _Optional[int] = ..., crafts: _Optional[_Iterable[int]] = ...) -> None: ...
+
+class ResMajWorkshopActivityCraft(_message.Message):
+    __slots__ = ("error", "changes", "greate_craft_id", "greate_success", "greate_success_craft")
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    CHANGES_FIELD_NUMBER: _ClassVar[int]
+    GREATE_CRAFT_ID_FIELD_NUMBER: _ClassVar[int]
+    GREATE_SUCCESS_FIELD_NUMBER: _ClassVar[int]
+    GREATE_SUCCESS_CRAFT_FIELD_NUMBER: _ClassVar[int]
+    error: Error
+    changes: ActivityMajWorkshopChanges
+    greate_craft_id: int
+    greate_success: bool
+    greate_success_craft: _containers.RepeatedScalarFieldContainer[int]
+    def __init__(self, error: _Optional[_Union[Error, _Mapping]] = ..., changes: _Optional[_Union[ActivityMajWorkshopChanges, _Mapping]] = ..., greate_craft_id: _Optional[int] = ..., greate_success: _Optional[bool] = ..., greate_success_craft: _Optional[_Iterable[int]] = ...) -> None: ...
+
+class ReqMajWorkshopActivityRecovery(_message.Message):
+    __slots__ = ("activity_id", "craft_id")
+    ACTIVITY_ID_FIELD_NUMBER: _ClassVar[int]
+    CRAFT_ID_FIELD_NUMBER: _ClassVar[int]
+    activity_id: int
+    craft_id: int
+    def __init__(self, activity_id: _Optional[int] = ..., craft_id: _Optional[int] = ...) -> None: ...
+
+class ResMajWorkshopActivityRecovery(_message.Message):
+    __slots__ = ("error", "changes", "extra_reward")
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    CHANGES_FIELD_NUMBER: _ClassVar[int]
+    EXTRA_REWARD_FIELD_NUMBER: _ClassVar[int]
+    error: Error
+    changes: ActivityMajWorkshopChanges
+    extra_reward: _containers.RepeatedCompositeFieldContainer[ExecuteReward]
+    def __init__(self, error: _Optional[_Union[Error, _Mapping]] = ..., changes: _Optional[_Union[ActivityMajWorkshopChanges, _Mapping]] = ..., extra_reward: _Optional[_Iterable[_Union[ExecuteReward, _Mapping]]] = ...) -> None: ...
+
+class ReqMajWorkshopActivitySubmitOrder(_message.Message):
+    __slots__ = ("activity_id", "order_id", "craft_id")
+    ACTIVITY_ID_FIELD_NUMBER: _ClassVar[int]
+    ORDER_ID_FIELD_NUMBER: _ClassVar[int]
+    CRAFT_ID_FIELD_NUMBER: _ClassVar[int]
+    activity_id: int
+    order_id: int
+    craft_id: int
+    def __init__(self, activity_id: _Optional[int] = ..., order_id: _Optional[int] = ..., craft_id: _Optional[int] = ...) -> None: ...
+
+class ResMajWorkshopActivitySubmitOrder(_message.Message):
+    __slots__ = ("error", "success", "changes")
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    SUCCESS_FIELD_NUMBER: _ClassVar[int]
+    CHANGES_FIELD_NUMBER: _ClassVar[int]
+    error: Error
+    success: bool
+    changes: ActivityMajWorkshopChanges
+    def __init__(self, error: _Optional[_Union[Error, _Mapping]] = ..., success: _Optional[bool] = ..., changes: _Optional[_Union[ActivityMajWorkshopChanges, _Mapping]] = ...) -> None: ...
+
+class ReqMajWorkshopActivityUnderstandOrder(_message.Message):
+    __slots__ = ("activity_id", "order_id")
+    ACTIVITY_ID_FIELD_NUMBER: _ClassVar[int]
+    ORDER_ID_FIELD_NUMBER: _ClassVar[int]
+    activity_id: int
+    order_id: int
+    def __init__(self, activity_id: _Optional[int] = ..., order_id: _Optional[int] = ...) -> None: ...
+
+class ResMajWorkshopActivityUnderstandOrder(_message.Message):
+    __slots__ = ("error", "changes")
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    CHANGES_FIELD_NUMBER: _ClassVar[int]
+    error: Error
+    changes: ActivityMajWorkshopChanges
+    def __init__(self, error: _Optional[_Union[Error, _Mapping]] = ..., changes: _Optional[_Union[ActivityMajWorkshopChanges, _Mapping]] = ...) -> None: ...
+
+class ReqMajWorkshopActivityRead(_message.Message):
+    __slots__ = ("activity_id", "craft_id_list")
+    ACTIVITY_ID_FIELD_NUMBER: _ClassVar[int]
+    CRAFT_ID_LIST_FIELD_NUMBER: _ClassVar[int]
+    activity_id: int
+    craft_id_list: _containers.RepeatedScalarFieldContainer[int]
+    def __init__(self, activity_id: _Optional[int] = ..., craft_id_list: _Optional[_Iterable[int]] = ...) -> None: ...
+
+class ResMajWorkshopActivityRead(_message.Message):
+    __slots__ = ("error", "changes")
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    CHANGES_FIELD_NUMBER: _ClassVar[int]
+    error: Error
+    changes: ActivityMajWorkshopChanges
+    def __init__(self, error: _Optional[_Union[Error, _Mapping]] = ..., changes: _Optional[_Union[ActivityMajWorkshopChanges, _Mapping]] = ...) -> None: ...
+
+class ReqMajWorkshopActivityQuickCraft(_message.Message):
+    __slots__ = ("activity_id", "target_craft_id", "garden_collects", "craft_steps")
+    class ActivityMajWorkshopGardenCollect(_message.Message):
+        __slots__ = ("garden_id", "use_free_collect", "cost")
+        GARDEN_ID_FIELD_NUMBER: _ClassVar[int]
+        USE_FREE_COLLECT_FIELD_NUMBER: _ClassVar[int]
+        COST_FIELD_NUMBER: _ClassVar[int]
+        garden_id: int
+        use_free_collect: bool
+        cost: int
+        def __init__(self, garden_id: _Optional[int] = ..., use_free_collect: _Optional[bool] = ..., cost: _Optional[int] = ...) -> None: ...
+    class CraftInput(_message.Message):
+        __slots__ = ("craft_id",)
+        CRAFT_ID_FIELD_NUMBER: _ClassVar[int]
+        FROM_FIELD_NUMBER: _ClassVar[int]
+        craft_id: int
+        def __init__(self, craft_id: _Optional[int] = ..., **kwargs) -> None: ...
+    class ActivityMajWorkshopCraftStep(_message.Message):
+        __slots__ = ("input", "output_craft_id")
+        INPUT_FIELD_NUMBER: _ClassVar[int]
+        OUTPUT_CRAFT_ID_FIELD_NUMBER: _ClassVar[int]
+        input: _containers.RepeatedCompositeFieldContainer[ReqMajWorkshopActivityQuickCraft.CraftInput]
+        output_craft_id: int
+        def __init__(self, input: _Optional[_Iterable[_Union[ReqMajWorkshopActivityQuickCraft.CraftInput, _Mapping]]] = ..., output_craft_id: _Optional[int] = ...) -> None: ...
+    ACTIVITY_ID_FIELD_NUMBER: _ClassVar[int]
+    TARGET_CRAFT_ID_FIELD_NUMBER: _ClassVar[int]
+    GARDEN_COLLECTS_FIELD_NUMBER: _ClassVar[int]
+    CRAFT_STEPS_FIELD_NUMBER: _ClassVar[int]
+    activity_id: int
+    target_craft_id: int
+    garden_collects: _containers.RepeatedCompositeFieldContainer[ReqMajWorkshopActivityQuickCraft.ActivityMajWorkshopGardenCollect]
+    craft_steps: _containers.RepeatedCompositeFieldContainer[ReqMajWorkshopActivityQuickCraft.ActivityMajWorkshopCraftStep]
+    def __init__(self, activity_id: _Optional[int] = ..., target_craft_id: _Optional[int] = ..., garden_collects: _Optional[_Iterable[_Union[ReqMajWorkshopActivityQuickCraft.ActivityMajWorkshopGardenCollect, _Mapping]]] = ..., craft_steps: _Optional[_Iterable[_Union[ReqMajWorkshopActivityQuickCraft.ActivityMajWorkshopCraftStep, _Mapping]]] = ...) -> None: ...
+
+class ResMajWorkshopActivityQuickCraft(_message.Message):
+    __slots__ = ("error", "changes")
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    CHANGES_FIELD_NUMBER: _ClassVar[int]
+    error: Error
+    changes: ActivityMajWorkshopChanges
+    def __init__(self, error: _Optional[_Union[Error, _Mapping]] = ..., changes: _Optional[_Union[ActivityMajWorkshopChanges, _Mapping]] = ...) -> None: ...
+
+class ReqMajWorkshopActivitySetSelectedOrder(_message.Message):
+    __slots__ = ("activity_id", "id")
+    ACTIVITY_ID_FIELD_NUMBER: _ClassVar[int]
+    ID_FIELD_NUMBER: _ClassVar[int]
+    activity_id: int
+    id: int
+    def __init__(self, activity_id: _Optional[int] = ..., id: _Optional[int] = ...) -> None: ...
+
+class ResMajWorkshopActivitySetSelectedOrder(_message.Message):
+    __slots__ = ("error", "changes")
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    CHANGES_FIELD_NUMBER: _ClassVar[int]
+    error: Error
+    changes: ActivityMajWorkshopChanges
+    def __init__(self, error: _Optional[_Union[Error, _Mapping]] = ..., changes: _Optional[_Union[ActivityMajWorkshopChanges, _Mapping]] = ...) -> None: ...
+
+class ReqMajWorkshopActivityGardenRestoreAndCollect(_message.Message):
+    __slots__ = ("activity_id", "garden_id")
+    ACTIVITY_ID_FIELD_NUMBER: _ClassVar[int]
+    GARDEN_ID_FIELD_NUMBER: _ClassVar[int]
+    activity_id: int
+    garden_id: int
+    def __init__(self, activity_id: _Optional[int] = ..., garden_id: _Optional[int] = ...) -> None: ...
+
+class ResMajWorkshopActivityGardenRestoreAndCollect(_message.Message):
+    __slots__ = ("error", "changes")
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    CHANGES_FIELD_NUMBER: _ClassVar[int]
+    error: Error
+    changes: ActivityMajWorkshopChanges
+    def __init__(self, error: _Optional[_Union[Error, _Mapping]] = ..., changes: _Optional[_Union[ActivityMajWorkshopChanges, _Mapping]] = ...) -> None: ...
 
 class ReqRequestConnection(_message.Message):
     __slots__ = ("type", "route_id", "timestamp", "platform")
