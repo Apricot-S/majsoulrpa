@@ -1392,6 +1392,9 @@ event は常に 1 件である。
 `RoundState.events` に入れる。reducer 上は state を変更しない event だが、機械学習 AI が match の
 BOS feature として利用できる。不要な利用者は `StartMatchEvent` を読み飛ばせばよい。
 
+`StartMatchEvent` の `action_step` は直接構築時も 0 を要求する。従来の直接構築で
+受理されていた正の step は `ValueError` になる。
+
 protobuf decode 後の `dict[str, JsonValue]` はログ用 action data と event class 固有の `from_dict()`
 classmethod への入力に使う。classmethod が外部入力から型付き field を取り出し、値の正規化を行って
 concrete constructor を呼ぶ。raw dict を constructor へそのまま展開せず、型付き API は維持する。

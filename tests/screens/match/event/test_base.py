@@ -18,6 +18,11 @@ def test_start_match_event_rejects_negative_action_step() -> None:
         StartMatchEvent(action_step=-1)
 
 
+def test_start_match_event_rejects_positive_action_step() -> None:
+    with pytest.raises(ValueError, match="step 0"):
+        StartMatchEvent(action_step=1)
+
+
 def test_start_match_event_from_decoded_dict() -> None:
     event = StartMatchEvent.from_dict(0, {})
 

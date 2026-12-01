@@ -10,16 +10,20 @@ from majsoulrpa.screens.match.event._base import _MatchEventBase
 @final
 @dataclass(frozen=True, slots=True, kw_only=True)
 class StartMatchEvent(_MatchEventBase):
+    def __post_init__(self) -> None:
+        _MatchEventBase.__post_init__(self)
+        if self.action_step != 0:
+            msg = "ActionMJStart must be step 0."
+            raise ValueError(msg)
+
     @classmethod
     def from_dict(
         cls,
         action_step: int,
         data: Mapping[str, JsonValue],
     ) -> Self:
-        if action_step != 0:
-            msg = "ActionMJStart must be step 0."
-            raise ValueError(msg)
+        event = cls(action_step=action_step)
         if data:
             msg = "ActionMJStart must not contain known fields."
             raise ValueError(msg)
-        return cls(action_step=action_step)
+        return event
