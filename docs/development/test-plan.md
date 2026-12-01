@@ -1,5 +1,10 @@
 # 初回テストリスト
 
+## Match reducerの局終了境界
+
+- [x] 終了済みの局に連番のイベントを適用しても拒否し、直前のsnapshotを保持する
+- [x] 拒否の後も正しい次局を受理し、generationとversionを進める
+
 ## MatchState / RoundStateの不変条件
 
 - [x] RoundStateのchang・ben・liqibang・残り枚数・ドラ表示牌数を、対応eventと同じ値域で検証する

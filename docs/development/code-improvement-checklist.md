@@ -254,6 +254,8 @@
   - stateはI/O・runtimeへの依存とログを持たず、rank・participant・牌・event・operationはimmutableな値として保持する。検証済みSeat / Tileは再検証せず、event全履歴の整合性・versionの単調増加・terminal遷移はreducer側へ残す。元のsnapshotを持たないconstructorへ履歴検証を重複させない。
   - `None`は未取得ツモ牌・未解決対象なし・候補なしを表す必須nullable fieldで、便宜的なdefaultはない。既存dataclassの位置指定を維持し、多数のfieldは既存の呼び出しどおり名前を付けて構築する。引数指定の強制変更や追加のDTO・抽象化は行わない。wire schema・生成物・画像資産への変更はない。
 - [ ] `screens/match/store.py`: live と restore の同一 reducer、atomic restore、step reorder、rollback 禁止、状態更新の責務境界を確認する。
+  - [x] 局終了後は次局開始だけを受理する。連番でも終了済みの局へのイベントを拒否し、直前のsnapshotを保持する。続く正しい次局ではgenerationとversionを進める。
+  - restoreと再同期の実装は現行のScreen／storeに未接続。liveのstep整列はScreenが受信キュー上で行い、storeは適用時に連番を検証する。restore時のatomic commitと巻き戻り防止は既存のテスト計画に残す。
 - [ ] `screens/match/screen.py`: bootstrap、fresh/recovery 判定、message buffering、callback lifecycle、画面操作が一つの責務へ混在していないか確認する。
 
 `screen.py` と `store.py` は大きいが、行数だけでは分割しない。分割する場合は、独立した不変条件、

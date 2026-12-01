@@ -118,9 +118,16 @@ class MatchStateStore:
         event: MatchEvent,
         operation_specification: _OperationCandidatesSpecification | None,
     ) -> MatchState:
+        if isinstance(event, NewRoundEvent):
+            return self._apply_new_round(event, operation_specification)
+
+        state = self._require_state()
+        match state.round.events[-1]:
+            case HuleEvent() | NoTileEvent() | LiujuEvent():
+                msg = "Only ActionNewRound may follow a terminal round event."
+                raise ValueError(msg)
+
         match event:
-            case NewRoundEvent():
-                return self._apply_new_round(event, operation_specification)
             case ZimoEvent():
                 return self._apply_zimo(event, operation_specification)
             case DapaiEvent():
