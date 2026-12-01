@@ -486,10 +486,13 @@ class MatchScreen(Screen):
         message: DecodedSnifferMessage,
     ) -> None:
         name = message.raw.name
+        if name in {
+            _GAME_END_NOTIFICATION_NAME,
+            _ACTIVITY_REWARD_NOTIFICATION_NAME,
+        } and not self._is_inbound_notice(message):
+            msg = f"{name.removeprefix('.lq.')} must be an inbound Notice."
+            raise MessageDecodeError(msg)
         if name == _GAME_END_NOTIFICATION_NAME:
-            if not self._is_inbound_notice(message):
-                msg = "NotifyGameEndResult must be an inbound Notice."
-                raise MessageDecodeError(msg)
             self._log_sniffer_message(message)
             self._game_end_notified = True
             return

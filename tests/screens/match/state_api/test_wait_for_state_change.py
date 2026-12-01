@@ -81,6 +81,23 @@ def test_ui_progress_is_restored_before_remaining_prepend_messages(
     assert deferred == []
 
 
+def test_reward_scan_rejects_invalid_notification_and_restores_queue() -> None:
+    room = _request_response(".lq.Lobby.fetchRoom", {})
+    reward = _request_response(".lq.NotifyActivityRewardV2", {})
+    following = _notice(".lq.Remaining")
+    queue = _message_queue(room, reward, following)
+    screen = _screen(BrowserControllerSpy(b"synthetic"), queue)
+
+    with pytest.raises(
+        ScreenInconsistentMessageError, match="after the match"
+    ):
+        asyncio.run(screen._consume_pending_activity_reward())
+
+    assert queue.get_nowait() is room
+    assert queue.get_nowait() is following
+    assert queue.get_nowait() is None
+
+
 def test_ui_wait_rejects_invalid_game_end_message() -> None:
     message = _request_response(".lq.NotifyGameEndResult", {})
     queue = _message_queue(message)
