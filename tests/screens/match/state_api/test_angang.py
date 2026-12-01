@@ -171,6 +171,38 @@ def test_get_state_clears_qianggang_target_on_lingshang_draw() -> None:
     assert state.round.zimopai == "2p"
 
 
+def test_get_state_rejects_lingshang_draw_by_another_seat() -> None:
+    messages = _message_queue(
+        _auth_game(),
+        _live_new_round_action(step=0, tiles=["1z"] * 4 + ["4p"] * 10),
+        _live_angang_action(step=1, seat=0, tile="1z"),
+    )
+    screen = MatchScreen(
+        ScreenContext(
+            browser=BrowserControllerSpy(b"synthetic"),
+            account_state=SimpleNamespace(account_id=SELF_ACCOUNT_ID),
+            sniffer_messages=messages,
+        )
+    )
+
+    async def run() -> None:
+        await screen.before_callback()
+        after_angang = await screen.get_state()
+        messages.enqueue(
+            _live_deal_action(step=2, seat=1, tile="", left_tile_count=68)
+        )
+
+        with pytest.raises(ScreenInconsistentMessageError) as exc_info:
+            await screen.get_state()
+
+        cause = exc_info.value.__cause__
+        assert cause is not None
+        assert "lingshang operation" in str(cause.__cause__)
+        assert await screen.get_state() is after_angang
+
+    asyncio.run(run())
+
+
 def test_get_state_rejects_self_angang_without_four_tiles() -> None:
     screen = MatchScreen(
         context=ScreenContext(
