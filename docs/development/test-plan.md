@@ -1,5 +1,9 @@
 # 初回テストリスト
 
+## MatchScreenのlive action整列中のキャンセル
+
+- [x] 欠落stepの受信待機をキャンセルすると、未適用のactionを元の受信順でキューへ戻し、snapshotを維持する
+
 ## Match reducerの局終了境界
 
 - [x] 終了済みの局に連番のイベントを適用しても拒否し、直前のsnapshotを保持する

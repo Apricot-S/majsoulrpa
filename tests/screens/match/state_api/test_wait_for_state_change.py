@@ -968,6 +968,30 @@ def test_get_state_stops_consuming_messages_at_terminal_state() -> None:
     assert messages.get_nowait() is next_round
 
 
+def test_reorder_timeout_restores_buffered_actions_in_arrival_order() -> None:
+    later = _live_deal_action(step=3, seat=1, tile="", left_tile_count=67)
+    earlier = _live_discard_action(step=2, seat=0, tile="1m", moqie=False)
+    queue = _message_queue(_auth_game(), _live_new_round_action(step=0))
+    screen = _screen(BrowserControllerSpy(b"synthetic"), queue)
+
+    async def run() -> None:
+        await screen.before_callback()
+        initial = await screen.get_state()
+        queue.enqueue(later)
+        queue.enqueue(earlier)
+
+        with pytest.raises(TimeoutError):
+            async with asyncio.timeout(0):
+                await screen.wait_for_state_change(initial)
+
+        assert queue.get_nowait() is later
+        assert queue.get_nowait() is earlier
+        assert queue.get_nowait() is None
+        assert await screen.get_state() is initial
+
+    asyncio.run(run())
+
+
 def _screen(
     browser: BrowserControllerSpy,
     messages: SnifferMessageQueue,

@@ -1512,7 +1512,13 @@ class MatchScreen(Screen):
                     )
                     return True
 
-            next_message = await self._get_sniffer_message()
+            try:
+                next_message = await self._get_sniffer_message()
+            except asyncio.CancelledError:
+                self._prepend_sniffer_messages(
+                    tuple(buffered_messages.values())
+                )
+                raise
             next_identity = self._get_live_action_identity(next_message)
             if next_identity is None:
                 await self._apply_match_message_with_screen_errors(
