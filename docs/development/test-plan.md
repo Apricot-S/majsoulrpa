@@ -1,5 +1,9 @@
 # 初回テストリスト
 
+## MatchScreenの対局終了通知
+
+- [x] 対局終了名のReq/Resや送信方向のNoticeは不整合として拒否し、対局終了を記録しない
+
 ## MatchScreenのlive action整列中のキャンセル
 
 - [x] 欠落stepの受信待機をキャンセルすると、未適用のactionを元の受信順でキューへ戻し、snapshotを維持する

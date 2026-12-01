@@ -1,5 +1,6 @@
 import asyncio
 import logging
+from dataclasses import replace
 from random import Random
 from types import SimpleNamespace
 
@@ -13,11 +14,13 @@ from majsoulrpa.screens.match import (
     StartMatchEvent,
 )
 from majsoulrpa.screens.match import screen as match_screen_module
-from majsoulrpa.sniffer.events import DecodedSnifferMessage
+from majsoulrpa.sniffer.events import DecodedSnifferMessage, Direction
 from tests.screens._support import (
     BrowserControllerSpy,
     ScreenContext,
     _message_queue,
+    _notice,
+    _request_response,
 )
 from tests.screens.match._support import (
     SELF_ACCOUNT_ID,
@@ -25,6 +28,34 @@ from tests.screens.match._support import (
     _live_action,
     _live_new_round_action,
 )
+
+
+@pytest.mark.parametrize("envelope", ["request-response", "outbound-notice"])
+def test_match_screen_rejects_invalid_game_end_envelope(envelope: str) -> None:
+    name = ".lq.NotifyGameEndResult"
+    notice = _notice(name)
+    message = (
+        _request_response(name, {})
+        if envelope == "request-response"
+        else replace(
+            notice, raw=replace(notice.raw, direction=Direction.OUTBOUND)
+        )
+    )
+    screen = MatchScreen(
+        ScreenContext(
+            browser=BrowserControllerSpy(b"synthetic"),
+            sniffer_messages=_message_queue(message),
+        )
+    )
+
+    with pytest.raises(ScreenInconsistentMessageError) as exc_info:
+        asyncio.run(screen.before_callback())
+
+    assert exc_info.value.screenshot == b"synthetic"
+    assert str(exc_info.value.__cause__) == (
+        "NotifyGameEndResult must be an inbound Notice."
+    )
+    assert not screen._game_end_notified
 
 
 def test_match_screen_before_callback_moves_mouse_away_from_hand() -> None:

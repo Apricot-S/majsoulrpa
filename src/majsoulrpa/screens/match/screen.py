@@ -96,6 +96,7 @@ from majsoulrpa.sniffer.events import (
     DecodedNotice,
     DecodedRequestResponse,
     DecodedSnifferMessage,
+    Direction,
 )
 
 if TYPE_CHECKING:
@@ -486,6 +487,12 @@ class MatchScreen(Screen):
     ) -> None:
         name = message.raw.name
         if name == _GAME_END_NOTIFICATION_NAME:
+            if (
+                not isinstance(message, DecodedNotice)
+                or message.raw.direction is not Direction.INBOUND
+            ):
+                msg = "NotifyGameEndResult must be an inbound Notice."
+                raise MessageDecodeError(msg)
             self._log_sniffer_message(message)
             self._game_end_notified = True
             return
