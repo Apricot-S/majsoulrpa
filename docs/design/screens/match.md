@@ -395,6 +395,9 @@ reducer で繰り返さない。`NewType` 自体には runtime validation がな
 protocol adapter と public model の間に恒常的な別名が生じるため、API でも `liqi` を採用し、
 `lizhi` alias は設けない。Mjai の `reach` など外部 protocol の語彙は、その adapter 境界で変換する。
 
+`NewRoundEvent` を直接構築する場合も、`shoupai` は昇順とし、`zimopai` を指定するなら
+配牌全体の右端に来る牌を指定する。どちらかを満たさない構築は `ValueError` になる。
+
 ### operation 候補
 
 operation は発生済みの event ではなく、その event を適用した直後に自家が選択できる行動候補である。

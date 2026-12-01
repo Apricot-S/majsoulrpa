@@ -88,7 +88,7 @@ def test_babei_materialization_accepts_north_in_hand_or_drawn_tile(
     ("shoupai", "zimopai"),
     [
         (_INITIAL_SHOUPAI, "4z"),
-        (_INITIAL_SHOUPAI_WITH_NORTH, "2p"),
+        (_INITIAL_SHOUPAI_WITH_NORTH, "5z"),
     ],
 )
 def test_babei_materialization_accepts_dealer_initial_hand(

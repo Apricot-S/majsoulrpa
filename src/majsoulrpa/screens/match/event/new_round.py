@@ -1,5 +1,6 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
+from itertools import pairwise
 from typing import Self, final
 
 from pydantic import JsonValue
@@ -64,6 +65,16 @@ class NewRoundEvent(_MatchEventBase):
             raise ValueError(msg)
         if len(self.shoupai) != _SHOUPAI_SIZE:
             msg = "shoupai must contain thirteen tiles."
+            raise ValueError(msg)
+        sort_keys = tuple(map(tile_sort_key, self.shoupai))
+        if any(left > right for left, right in pairwise(sort_keys)):
+            msg = "shoupai must be sorted."
+            raise ValueError(msg)
+        if (
+            self.zimopai is not None
+            and tile_sort_key(self.zimopai) < sort_keys[-1]
+        ):
+            msg = "zimopai must be the rightmost tile of the initial hand."
             raise ValueError(msg)
 
     @classmethod

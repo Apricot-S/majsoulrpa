@@ -278,7 +278,7 @@ concrete event / operationの全観点レビューは後続として未完了の
 - [ ] `event/_base.py`: 共通 base が event の識別や DTO 層を重複させず、必要最小限であることを確認する。
 - [ ] `event/_constants.py`: event 固有定数の根拠と共有範囲を確認する。
 - [x] `event/start_match.py`: 対局開始イベントのstep 0制約はコンストラクタで保証する。従来は直接構築で受理された正のstepを`ValueError`で拒否する。最初の局の履歴にのみ含まれる役割と、デコード時の既知フィールドの拒否は既存の契約に従う。
-- [ ] `event/new_round.py`: initial hand、score、dora、round metadata の不変条件を確認する。
+- [x] `event/new_round.py`: 配牌順を直接構築時にも検証する。局情報、点数配列の人数、ドラ表示牌数の検証を確認した。
 - [ ] `event/zimo.py`: draw source、lingshang、tile/seat/step の整合性を確認する。
 - [ ] `event/dapai.py`: discarded tile、moqie、liqi/wliqi、nested success との整合性を確認する。
 - [ ] `event/liqi_success.py`: nested value object としての点数・供託・seat 更新を確認する。

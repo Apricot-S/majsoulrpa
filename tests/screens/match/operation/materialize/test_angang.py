@@ -111,9 +111,7 @@ def test_angang_materialization_includes_dealer_presentation_tile() -> None:
         }
     )
     assert specification is not None
-    shoupai = tuple(validate_tile("1z") for _ in range(3)) + tuple(
-        validate_tile("2m") for _ in range(10)
-    )
+    shoupai = (validate_tile("2m"),) * 10 + (validate_tile("1z"),) * 3
     event = NewRoundEvent(
         action_step=0,
         chang=0,

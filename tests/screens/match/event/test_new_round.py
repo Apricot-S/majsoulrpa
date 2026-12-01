@@ -1,4 +1,4 @@
-from dataclasses import FrozenInstanceError
+from dataclasses import FrozenInstanceError, replace
 
 import pytest
 from pydantic import JsonValue
@@ -80,6 +80,24 @@ def test_new_round_event_sorts_fourteen_tiles_before_separating_zimopai() -> (
     )
     with pytest.raises(FrozenInstanceError):
         event.ben = 3  # ty: ignore[invalid-assignment]
+
+
+def test_new_round_event_rejects_unsorted_shoupai() -> None:
+    event = NewRoundEvent.from_dict(
+        0, _new_round_data(tiles=["1m"] * 12 + ["2m"])
+    )
+
+    with pytest.raises(ValueError, match="shoupai must be sorted"):
+        replace(event, shoupai=event.shoupai[::-1])
+
+
+def test_new_round_event_rejects_zimopai_before_shoupai_end() -> None:
+    event = NewRoundEvent.from_dict(
+        0, _new_round_data(tiles=["2m"] * 13 + ["3m"])
+    )
+
+    with pytest.raises(ValueError, match="zimopai must be the rightmost tile"):
+        replace(event, zimopai=validate_tile("1m"))
 
 
 def test_new_round_event_keeps_thirteen_tiles_in_shoupai() -> None:

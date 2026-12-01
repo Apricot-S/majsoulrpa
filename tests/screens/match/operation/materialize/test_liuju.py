@@ -20,6 +20,9 @@ from majsoulrpa.screens.match.operation._specification import (
 
 _ELIGIBLE_SHOUPAI = (
     "1m",
+    "2m",
+    "3m",
+    "4m",
     "9m",
     "1p",
     "9p",
@@ -29,9 +32,6 @@ _ELIGIBLE_SHOUPAI = (
     "2z",
     "3z",
     "4z",
-    "2m",
-    "3m",
-    "4m",
 )
 
 
