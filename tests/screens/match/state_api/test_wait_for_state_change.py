@@ -81,6 +81,25 @@ def test_ui_progress_is_restored_before_remaining_prepend_messages(
     assert deferred == []
 
 
+def test_ui_wait_rejects_invalid_game_end_message() -> None:
+    message = _request_response(".lq.NotifyGameEndResult", {})
+    queue = _message_queue(message)
+    screen = _screen(BrowserControllerSpy(b"synthetic"), queue)
+    deferred: list[DecodedSnifferMessage] = []
+
+    with pytest.raises(
+        ScreenInconsistentMessageError, match="while waiting for UI"
+    ):
+        asyncio.run(
+            screen._prepend_pending_action_while_waiting_for_ui(
+                deferred_game_end_notifications=deferred,
+            )
+        )
+
+    assert deferred == []
+    assert not screen._game_end_notified
+
+
 def test_wait_for_state_change_returns_terminal_state_before_capture() -> None:
     messages = _message_queue(
         _auth_game(),

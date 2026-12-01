@@ -487,10 +487,7 @@ class MatchScreen(Screen):
     ) -> None:
         name = message.raw.name
         if name == _GAME_END_NOTIFICATION_NAME:
-            if (
-                not isinstance(message, DecodedNotice)
-                or message.raw.direction is not Direction.INBOUND
-            ):
+            if not self._is_inbound_notice(message):
                 msg = "NotifyGameEndResult must be an inbound Notice."
                 raise MessageDecodeError(msg)
             self._log_sniffer_message(message)
@@ -1228,6 +1225,7 @@ class MatchScreen(Screen):
             if (
                 deferred_game_end_notifications is not None
                 and message.raw.name == _GAME_END_NOTIFICATION_NAME
+                and self._is_inbound_notice(message)
             ):
                 # The game-end notification can precede the result
                 # confirmation UI. Defer state handling until the
@@ -1253,6 +1251,13 @@ class MatchScreen(Screen):
                 ),
             )
         return False
+
+    @staticmethod
+    def _is_inbound_notice(message: DecodedSnifferMessage) -> bool:
+        return (
+            isinstance(message, DecodedNotice)
+            and message.raw.direction is Direction.INBOUND
+        )
 
     async def _raise_if_input_response_without_button(
         self,

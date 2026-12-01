@@ -258,6 +258,7 @@
   - restoreと再同期の実装は現行のScreen／storeに未接続。liveのstep整列はScreenが受信キュー上で行い、storeは適用時に連番を検証する。restore時のatomic commitと巻き戻り防止は既存のテスト計画に残す。
 - [ ] `screens/match/screen.py`: bootstrap、fresh/recovery 判定、message buffering、callback lifecycle、画面操作が一つの責務へ混在していないか確認する。
   - [x] `NotifyGameEndResult`は受信方向のNoticeを要求し、誤った種別・方向では対局終了を記録する前にscreenshot付き不整合例外にする。
+  - [x] 結果画面の先読みでは正しい受信通知だけを保留し、不正な通知を発見した時点で通常の不整合処理へ渡す。
   - [x] live actionの欠落stepを受信待機中にキャンセルされたら、保留中のactionを受信順で一括差し戻しし、キャンセルを伝播する。呼び出し側の期限満了後にキューとsnapshotが保たれることを確認する。
 
 `screen.py` と `store.py` は大きいが、行数だけでは分割しない。分割する場合は、独立した不変条件、
