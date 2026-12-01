@@ -3,11 +3,16 @@ from enum import StrEnum
 from typing import final
 
 from majsoulrpa.screens.match.event import MatchEvent
+from majsoulrpa.screens.match.event._constants import (
+    MAX_DORA_INDICATORS,
+    MAX_LEFT_TILE_COUNT,
+)
 from majsoulrpa.screens.match.operation import OperationCandidates
 from majsoulrpa.screens.match.types import Seat, Tile
 
 _CPU_LEVEL4_ID = 10101  # 初心1
 _CPU_LEVEL3_ID = 20101  # 初心1
+_NUM_CHANG = 3
 
 
 class MatchOrigin(StrEnum):
@@ -168,6 +173,35 @@ class RoundState:
         ):
             msg = "Round seat collections must contain three or four values."
             raise ValueError(msg)
+        if not 0 <= self.chang < _NUM_CHANG:
+            msg = "chang must be between 0 and 2."
+            raise ValueError(msg)
+        if not 0 <= self.ju < player_count:
+            msg = "ju must identify a round player."
+            raise ValueError(msg)
+        if self.ben < 0:
+            msg = "ben must be nonnegative."
+            raise ValueError(msg)
+        if self.liqibang < 0:
+            msg = "liqibang must be nonnegative."
+            raise ValueError(msg)
+        if not 1 <= len(self.dora_indicators) <= MAX_DORA_INDICATORS:
+            msg = "dora_indicators must contain between one and five tiles."
+            raise ValueError(msg)
+        if not 0 <= self.left_tile_count <= MAX_LEFT_TILE_COUNT:
+            msg = "left_tile_count must be between 0 and 69."
+            raise ValueError(msg)
+        if self.pending_action_target is not None and not (
+            0 <= self.pending_action_target[0] < player_count
+        ):
+            msg = "pending_action_target must identify a round player."
+            raise ValueError(msg)
+        if any(
+            liqi and wliqi
+            for liqi, wliqi in zip(self.liqi, self.wliqi, strict=True)
+        ):
+            msg = "liqi and wliqi must not both be true for the same seat."
+            raise ValueError(msg)
 
 
 @dataclass(frozen=True, slots=True)
@@ -204,6 +238,9 @@ class MatchState:
             raise ValueError(msg)
         if not 0 <= self.self_seat < len(self.players):
             msg = "Self seat must identify a match player."
+            raise ValueError(msg)
+        if self.players[self.self_seat].is_cpu:
+            msg = "Self seat must identify a human player."
             raise ValueError(msg)
         if len(self.round.scores) != len(self.players):
             msg = "Match players and round scores must have equal lengths."

@@ -1,5 +1,19 @@
 # 初回テストリスト
 
+## MatchState / RoundStateの不変条件
+
+- [x] RoundStateのchang・ben・liqibang・残り枚数・ドラ表示牌数を、対応eventと同じ値域で検証する
+- [x] 三麻・四麻とも親と未解決対象のseatが参加者を指すことを要求し、対象なしは許容する
+- [x] 同一seatのliqi / wliqi同時成立を拒否し、別seatでの成立は許容する
+- [x] MatchStateのself seatがCPUを指すsnapshotは拒否し、他seatのCPUは許容する
+- [x] 既存のgeneration / step / event末尾 / seat配列長、match identity / version / player対応の検証を維持する
+- [x] rank / player / round / matchはimmutableで、replace後も以前のsnapshotは変化しない
+- [x] 三麻・四麻の既存reducer・Screen APIを回帰確認し、新しい例外はValueErrorとして入力値を表示しない
+
+直接構築の値域・snapshot内の相関をstateで検証し、検証済みSeat / Tileの再検証やevent全履歴の
+replayは追加しない。境界・関係ごとのテストをstate module内にまとめる。
+state単体44件、Match関連579件、全体1862件とRuff / format / tyが成功した。
+
 ## Match基盤のコード改善
 
 ### 牌validatorの診断

@@ -341,6 +341,17 @@ class MatchState:
     round: RoundState
 ```
 
+`RoundState`は直接構築・`dataclasses.replace()`でも局情報を検証する。`chang`は0〜2、
+`ben`と`liqibang`は非負、残り枚数は0〜69、ドラ表示牌は1〜5枚とする。親`ju`と
+`pending_action_target`がある場合の対象seatは、そのsnapshotの3人または4人の参加者を指す。
+同じseatの`liqi`と`wliqi`は同時に成立しない。点数の負値は許容する。
+`MatchState.self_seat`は人間の参加者を指し、他seatにはCPUを許容する。
+
+従来は直接構築できていたこれらの不整合snapshotを、入力値を表示しない`ValueError`で拒否する。
+正常なsnapshot、constructorの引数指定方法、fieldと戻り値は変更しない。検証済みの`Seat` / `Tile`の
+値域・形式や、Python型注釈の再検証は行わない。event全履歴の順序とversionの単調増加は、
+前のsnapshotを持つreducerの責務とし、state constructorではevent末尾と現在stepの対応を確認する。
+
 `Fulu` は kind discriminator を持たず、具体 class の Union とする。利用者は class pattern で型を
 絞り込み、各副露に存在しない field を `None` として分岐する必要がない。`Chi`、`Peng`、
 `Daminggang` は取得元と取得牌を、`Jiagang` はさらに元の `Peng` の取得情報と追加牌を区別して保持する。

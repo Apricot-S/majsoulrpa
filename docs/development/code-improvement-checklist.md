@@ -248,7 +248,11 @@
   - session accountをhuman listへ必須化し、通常robots・VS_AI補完のどちらでも自分をCPUにしない。空のhuman nicknameは初心段位でもdecode時に拒否し、`is_cpu`の誤分類を防ぐ。正常な三麻・四麻・大会のsynthetic metadata、既存CPU経路、参加者・rank不整合、Screenでのscreenshot/cause保持をテストした。大会wire形式と特殊mode識別の未確認事項は既存test-planに残し、今回のsynthetic確認を実通信確認の代用にしない。
 - [x] `screens/match/_action.py`: live / restore adapter、deobfuscation、API 名と action 名の対応、未知 action の失敗を確認する。
   - encoding差はadapter内で解消し、同じevent decoderへ渡す現状を維持する。未知action・不正base64/protobuf・event fieldの失敗を成功へ変換しない。必須fieldの欠落/null、liveのAPI名・direction、不正牌のcause非表示を追加テストし、既存のlive/restore同値性と未知protobuf field許容を回帰確認した。
-- [ ] `screens/match/state.py`: immutable snapshot、四麻・三麻、round state、event 列、version の不変条件を確認する。
+- [x] `screens/match/state.py`: immutable snapshot、四麻・三麻、round state、event 列、version の不変条件を確認する。
+  - `RoundState`の局情報の値域、人数に対する親・未解決対象seatの所属、同一seatのliqi / wliqi排他性をconstructorでも検証する。`MatchState`のself seatはhumanを要求する。従来受理していた不整合な直接構築・replaceは`ValueError`で拒否するが、正常snapshotと引数・fieldの契約は維持する。
+  - `test_state.py`をRoundState / MatchState / rank・playerの対象別に構造化し、三麻・四麻のseat境界、値域、既存の配列長・identity・version・step末尾検証、frozenと以前のsnapshot保持を確認する。Fuluの既存テストは維持し、同じ仕様の任意値違いだけのテストは追加しない。
+  - stateはI/O・runtimeへの依存とログを持たず、rank・participant・牌・event・operationはimmutableな値として保持する。検証済みSeat / Tileは再検証せず、event全履歴の整合性・versionの単調増加・terminal遷移はreducer側へ残す。元のsnapshotを持たないconstructorへ履歴検証を重複させない。
+  - `None`は未取得ツモ牌・未解決対象なし・候補なしを表す必須nullable fieldで、便宜的なdefaultはない。既存dataclassの位置指定を維持し、多数のfieldは既存の呼び出しどおり名前を付けて構築する。引数指定の強制変更や追加のDTO・抽象化は行わない。wire schema・生成物・画像資産への変更はない。
 - [ ] `screens/match/store.py`: live と restore の同一 reducer、atomic restore、step reorder、rollback 禁止、状態更新の責務境界を確認する。
 - [ ] `screens/match/screen.py`: bootstrap、fresh/recovery 判定、message buffering、callback lifecycle、画面操作が一つの責務へ混在していないか確認する。
 
@@ -259,7 +263,7 @@
 validator / decoder / sort keyの主要入力は位置指定、`is_preceding_seat`の基準seatと人数、
 actionのencoding policy、participant索引の診断用kindは意味を識別するためキーワード専用を維持する。
 metadataのfrozen DTOと共有CPU rankはimmutableであり、通常のlog / 例外へmetadataを出力しない。
-wire schema・生成物・画像資産への変更はない。`state.py` / `store.py` / `screen.py`および
+wire schema・生成物・画像資産への変更はない。`store.py` / `screen.py`および
 concrete event / operationの全観点レビューは後続として未完了のまま残す。
 
 ### `screens/match/event/`
