@@ -1,11 +1,13 @@
 import subprocess
 import sys
 import textwrap
+from typing import get_args
 
 import pytest
 
 from majsoulrpa.screens import match as package
 from majsoulrpa.screens.match import event, operation, state, types
+from majsoulrpa.screens.match.operation import models
 
 
 def test_public_exports_preserve_defining_objects() -> None:
@@ -38,6 +40,19 @@ def test_public_exports_preserve_defining_objects() -> None:
     private_name = "_OperationCandidatesSpecification"
     with pytest.raises(AttributeError):
         getattr(package, private_name)
+
+
+def test_operation_package_exports_only_public_models() -> None:
+    variants = get_args(models.MatchOperation.__value__)
+    expected = {variant.__name__: variant for variant in variants}
+    expected.update(
+        MatchOperation=models.MatchOperation,
+        OperationCandidates=models.OperationCandidates,
+    )
+
+    assert set(operation.__all__) == expected.keys()
+    for name, value in expected.items():
+        assert getattr(operation, name) is value
 
 
 def test_value_imports_do_not_load_screen_or_optional_dependencies() -> None:

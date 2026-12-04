@@ -1,5 +1,10 @@
 # 初回テストリスト
 
+## 操作候補の公開境界
+
+- [x] operationパッケージの公開名はMatchOperationの全具象型・union・候補型に一致し、定義元と同一である
+- [x] デコード時の内部specificationと、イベント・手牌を反映した公開候補の役割を既存テストで確認する
+
 ## MatchEventの共通部分
 
 - [x] 局風の上限を共有しても、NewRoundEventとRoundStateの値域と診断は維持する
