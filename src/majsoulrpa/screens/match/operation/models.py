@@ -137,3 +137,6 @@ class OperationCandidates:
         if not self.operations:
             msg = "Operation candidates must not be empty."
             raise ValueError(msg)
+        if len(set(self.operations)) != len(self.operations):
+            msg = "Operation candidates must be unique."
+            raise ValueError(msg)

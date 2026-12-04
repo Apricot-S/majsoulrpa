@@ -521,6 +521,10 @@ actor seat は各公開 operation model に重複して保持しない。実行�
 `has_pending_operation` は設けない。候補の有無は `operation_candidates is None` または
 `operation_candidates is not None` で直接判定し、同じ状態を表す API を重複させない。
 
+`OperationCandidates` の直接構築で等しい操作を複数指定すると `ValueError` になる。
+同じ牌の手出しとツモ切りは別の操作として指定順に保持する。通信からの候補生成では、
+等しい操作が複数得られた場合は最初の1件を残す。
+
 type と concrete class の対応は次のとおりとする。
 
 | type | public class | `combination` の意味 |

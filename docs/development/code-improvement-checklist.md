@@ -298,7 +298,7 @@ constructor の runtime invariant、live / restore 双方から同じ object が
 ### `screens/match/operation/`
 
 - [ ] `operation/__init__.py`: 利用者向け operation 型だけを通常 export し、内部 specification を漏らさないことを確認する。
-- [ ] `operation/models.py`: immutable operation と `MatchOperation` union、候補の排他性・順序を確認する。
+- [x] `operation/models.py`: immutableな操作のunionを維持する。`OperationCandidates`は等しい操作の重複を直接構築時に`ValueError`で拒否する。異なる操作と指定順は保持し、通信からの候補生成では従来どおり最初に現れた操作を残す。
 - [ ] `operation/_specification.py`: protobuf decode 直後の内部表現が public model と重複するだけの層になっていないか確認する。
 - [ ] `operation/_decode.py`: operation list の strict decode、組合せ順、未知 type・不正 field の失敗を確認する。
 - [ ] `operation/_materialize.py`: current state/event との相関、手牌・fulu・seat 不変条件、候補重複除去を確認する。

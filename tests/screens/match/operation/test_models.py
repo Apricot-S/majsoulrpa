@@ -206,6 +206,32 @@ def test_skip_operation_is_a_fieldless_immutable_value() -> None:
     assert fields(SkipOperation) == ()
 
 
+def test_operation_candidates_rejects_equal_operations() -> None:
+    tile = validate_tile("1m")
+    with pytest.raises(ValueError, match="must be unique"):
+        OperationCandidates(
+            time_fixed_ms=0,
+            time_add_ms=0,
+            operations=(
+                DapaiOperation(tile=tile, moqie=False),
+                DapaiOperation(tile=tile, moqie=False),
+            ),
+        )
+
+
+def test_operation_candidates_preserves_distinct_operations_in_order() -> None:
+    tile = validate_tile("1m")
+    operations = (
+        DapaiOperation(tile=tile, moqie=True),
+        DapaiOperation(tile=tile, moqie=False),
+    )
+    candidates = OperationCandidates(
+        time_fixed_ms=0, time_add_ms=0, operations=operations
+    )
+
+    assert candidates.operations == operations
+
+
 def test_operation_candidates_is_an_immutable_value() -> None:
     operation = DapaiOperation(tile=validate_tile("1m"), moqie=False)
     candidates = OperationCandidates(
