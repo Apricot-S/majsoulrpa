@@ -1,4 +1,5 @@
 import pytest
+from pydantic import JsonValue
 
 from majsoulrpa.screens.match import (
     DaminggangEvent,
@@ -55,6 +56,31 @@ def test_daminggang_event_rejects_tiles_of_different_kinds() -> None:
                 "froms": [1, 1, 1, 3],
             },
         )
+
+
+@pytest.mark.parametrize(
+    ("field", "values"),
+    [
+        ("tiles", ["5m"] * 3),
+        ("tiles", ["5m"] * 5),
+        ("froms", [1, 1, 3]),
+        ("froms", [1, 1, 1, 1, 3]),
+    ],
+    ids=["missing-tile", "extra-tile", "missing-source", "extra-source"],
+)
+def test_daminggang_event_requires_four_tiles_and_sources(
+    field: str, values: list[JsonValue]
+) -> None:
+    data: dict[str, JsonValue] = {
+        "seat": 1,
+        "type": 2,
+        "tiles": ["0m", "5m", "5m", "5m"],
+        "froms": [1, 1, 1, 3],
+    }
+    data[field] = values
+
+    with pytest.raises(ValueError, match="four tiles and four source seats"):
+        DaminggangEvent.from_dict(3, data)
 
 
 def test_daminggang_event_rejects_invalid_tile_sources() -> None:

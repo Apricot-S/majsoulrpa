@@ -284,7 +284,7 @@ concrete event / operationの全観点レビューは後続として未完了の
 - [x] `event/liqi_success.py`: 通信の点数と`failed`を保持し、供託は非負を要求する。通信上のseatの値域はデコード時に、実際の参加人数との対応はreducerで検証する。値型の境界を回帰テストで確認した。
 - [x] `event/chi.py`: eventは赤五を五として順子を判定し、牌の赤五表現を保持する。デコーダは消費牌の取得元を検証し、reducerは四麻・上家・直前打牌との対応を検証する。現行実装を維持し、赤五と不正な取得元の回帰テストを追加した。
 - [x] `event/peng.py`: デコード時に取得元を確認し、eventで赤五と黒五を同種と判定する。reducerは手牌消費と直前打牌を照合し、取得牌の赤・黒が異なる場合も拒否する。現行実装を維持し、この差を回帰テストで確認した。
-- [ ] `event/daminggang.py`: 取得元、3 枚消費、lingshang 遷移、直前打牌の解決を確認する。
+- [x] `event/daminggang.py`: 牌と取得元の配列は各4要素を要求し、先頭3枚は鳴いた席の牌とする。4枚の同種判定はevent、直前打牌との照合・手牌消費・嶺上ツモへの遷移はreducerが担う。現行実装を維持し、配列の過不足を拒否する回帰テストを追加した。
 - [ ] `event/angang.py`: 4 枚 canonicalization、手牌消費、lingshang 遷移を確認する。
 - [ ] `event/jiagang.py`: 既存 peng の更新、追加牌、qianggang 関連状態を確認する。
 - [ ] `event/babei.py`: 三麻限定条件、北抜き回数、lingshang 相当の遷移を確認する。
