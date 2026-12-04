@@ -12,7 +12,6 @@ from majsoulrpa.screens._json_fields import (
 )
 from majsoulrpa.screens.match._common import validate_same_tile_kind
 from majsoulrpa.screens.match.event._base import _MatchEventBase
-from majsoulrpa.screens.match.event._constants import PENG_TILE_COUNT
 from majsoulrpa.screens.match.event.liqi_success import LiqiSuccess
 from majsoulrpa.screens.match.types import (
     Seat,
@@ -20,6 +19,8 @@ from majsoulrpa.screens.match.types import (
     validate_seat,
     validate_tile,
 )
+
+_PENG_TILE_COUNT = 3
 
 
 @final
@@ -51,8 +52,8 @@ class PengEvent(_MatchEventBase):
         tile_values = get_str_list(data, "tiles")
         from_values = get_int_list(data, "froms")
         if (
-            len(tile_values) != PENG_TILE_COUNT
-            or len(from_values) != PENG_TILE_COUNT
+            len(tile_values) != _PENG_TILE_COUNT
+            or len(from_values) != _PENG_TILE_COUNT
         ):
             msg = "A peng must contain three tiles and three source seats."
             raise ValueError(msg)

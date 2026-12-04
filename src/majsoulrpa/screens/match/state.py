@@ -4,6 +4,7 @@ from typing import final
 
 from majsoulrpa.screens.match.event import MatchEvent
 from majsoulrpa.screens.match.event._constants import (
+    MAX_CHANG,
     MAX_DORA_INDICATORS,
     MAX_LEFT_TILE_COUNT,
 )
@@ -12,7 +13,6 @@ from majsoulrpa.screens.match.types import Seat, Tile
 
 _CPU_LEVEL4_ID = 10101  # 初心1
 _CPU_LEVEL3_ID = 20101  # 初心1
-_NUM_CHANG = 3
 
 
 class MatchOrigin(StrEnum):
@@ -173,7 +173,7 @@ class RoundState:
         ):
             msg = "Round seat collections must contain three or four values."
             raise ValueError(msg)
-        if not 0 <= self.chang < _NUM_CHANG:
+        if not 0 <= self.chang <= MAX_CHANG:
             msg = "chang must be between 0 and 2."
             raise ValueError(msg)
         if not 0 <= self.ju < player_count:

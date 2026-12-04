@@ -9,6 +9,7 @@ from majsoulrpa.screens._json_fields import get_int, get_int_list, get_str_list
 from majsoulrpa.screens.match._common import tile_sort_key
 from majsoulrpa.screens.match.event._base import _MatchEventBase
 from majsoulrpa.screens.match.event._constants import (
+    MAX_CHANG,
     MAX_DORA_INDICATORS,
     MAX_LEFT_TILE_COUNT,
 )
@@ -19,7 +20,6 @@ from majsoulrpa.screens.match.types import (
     validate_tile,
 )
 
-_NUM_CHANG = 3
 _SHOUPAI_SIZE = 13
 _DEALT_TILE_COUNTS = (13, 14)
 
@@ -42,7 +42,7 @@ class NewRoundEvent(_MatchEventBase):
         if self.action_step not in (0, 1):
             msg = "ActionNewRound must be step 0 or 1."
             raise ValueError(msg)
-        if not 0 <= self.chang < _NUM_CHANG:
+        if not 0 <= self.chang <= MAX_CHANG:
             msg = "chang must be between 0 and 2."
             raise ValueError(msg)
         if len(self.scores) not in (3, 4):

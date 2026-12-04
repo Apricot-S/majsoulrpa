@@ -274,9 +274,9 @@ concrete event / operationの全観点レビューは後続として未完了の
 
 ### `screens/match/event/`
 
-- [ ] `event/__init__.py`: `MatchEvent` が全 concrete event を明示列挙し、`assert_never()` による網羅性を保つことを確認する。
-- [ ] `event/_base.py`: 共通 base が event の識別や DTO 層を重複させず、必要最小限であることを確認する。
-- [ ] `event/_constants.py`: event 固有定数の根拠と共有範囲を確認する。
+- [x] `event/__init__.py`: `MatchEvent` の13型はconcrete eventと一致し、reducerとScreenの分岐は`assert_never()`で網羅性を型検査する。公開の補助値型はunionに含めない。
+- [x] `event/_base.py`: 共通baseは`action_step`と非負の検証を持ち、13型すべてが検証を呼ぶ。種別は具象型で区別する。
+- [x] `event/_constants.py`: 局風・ドラ表示牌数・残り枚数の上限をeventとsnapshotで共有する。鳴きの通信配列長は各デコーダ固有の定数として配置する。
 - [x] `event/start_match.py`: 対局開始イベントのstep 0制約はコンストラクタで保証する。従来は直接構築で受理された正のstepを`ValueError`で拒否する。最初の局の履歴にのみ含まれる役割と、デコード時の既知フィールドの拒否は既存の契約に従う。
 - [x] `event/new_round.py`: 配牌順を直接構築時にも検証する。局情報、点数配列の人数、ドラ表示牌数の検証を確認した。
 - [x] `event/zimo.py`: 残り枚数とドラ表示牌数はeventで検証し、非公開ツモ牌はdecode時に`None`へ変換する。自他の公開範囲、stepの連続性、参加seatと嶺上ツモの判定は直前の状態を持つreducerで検証する。現行の責務分担を維持し、暗槓直後の別seatのツモを拒否してsnapshotを保持する回帰テストを追加した。
@@ -294,6 +294,9 @@ concrete event / operationの全観点レビューは後続として未完了の
 
 各 concrete event は `@final`、`frozen=True`、`slots=True` の方針、`kw_only=True` の必要性、
 constructor の runtime invariant、live / restore 双方から同じ object が作られることをまとめて確認する。
+
+13型ともfinal・frozen・slotsを確認した。step・seat・点数などを引数名で区別できる既存の
+キーワード専用構築を維持する。liveとrestoreのデコーダは同じevent構築経路を使う。
 
 ### `screens/match/operation/`
 
