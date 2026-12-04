@@ -3,6 +3,32 @@ import pytest
 from majsoulrpa.screens.match import AngangEvent, validate_seat, validate_tile
 
 
+@pytest.mark.parametrize(
+    ("first", "second", "third", "fourth"),
+    [
+        ("5m", "5m", "5m", "5m"),
+        ("5m", "0m", "5m", "5m"),
+        ("0m", "5m", "5m", "5p"),
+    ],
+    ids=["no-canonical-red-five", "red-five-out-of-order", "mixed-suits"],
+)
+def test_angang_event_rejects_noncanonical_consumed_tiles(
+    first: str, second: str, third: str, fourth: str
+) -> None:
+    with pytest.raises(ValueError, match="canonical angang representation"):
+        AngangEvent(
+            action_step=3,
+            seat=validate_seat(1),
+            consumed=(
+                validate_tile(first),
+                validate_tile(second),
+                validate_tile(third),
+                validate_tile(fourth),
+            ),
+            dora_indicators=(),
+        )
+
+
 @pytest.mark.parametrize("wire_tile", ["0m", "5m"])
 def test_angang_event_normalizes_red_five(wire_tile: str) -> None:
     event = AngangEvent.from_dict(
