@@ -290,7 +290,7 @@ concrete event / operationの全観点レビューは後続として未完了の
 - [x] `event/babei.py`: eventは座席・ツモ切りの有無・ドラ表示牌を保持する。三麻限定の判定、座席別の履歴への追加、補充牌への遷移はreducerが担う。現行実装を維持し、補充牌も北の場合に続けて北抜きできることを確認した。
 - [x] `event/hule.py`: 和了者の重複検証をreducerからイベント構築へ移した。直接構築・デコードとも重複を`ValueError`で拒否し、別座席の複数和了は受信順を保つ。参加座席・親・直前の状態との照合と局終了への遷移はreducerが担う。
 - [x] `event/no_tile.py`: 聴牌情報と公開手牌を保持する。流し満貫フラグと対象座席の対応はイベント構築時に検証し、矛盾を`ValueError`で拒否する。牌山・直前打牌・現在の点数との照合はreducerが担う。
-- [ ] `event/liuju.py`: 特殊流局の closed set と未知値の扱いを確認する。
+- [x] `event/liuju.py`: 既知4種と九種九牌の座席規則を維持する。未知種別は`ValueError`で拒否し、デコード成功時のログが出る前に失敗するため、例外文にフィールド名と整数の種別コードを含める。
 
 各 concrete event は `@final`、`frozen=True`、`slots=True` の方針、`kw_only=True` の必要性、
 constructor の runtime invariant、live / restore 双方から同じ object が作られることをまとめて確認する。

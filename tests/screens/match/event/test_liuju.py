@@ -41,7 +41,7 @@ def test_liuju_event_decodes_type_and_seat(
 
 @pytest.mark.parametrize("wire_type", [0, 5])
 def test_liuju_event_rejects_unknown_type(wire_type: int) -> None:
-    with pytest.raises(ValueError, match="not supported"):
+    with pytest.raises(ValueError, match="not supported") as exc_info:
         LiujuEvent.from_dict(
             4,
             {
@@ -49,6 +49,10 @@ def test_liuju_event_rejects_unknown_type(wire_type: int) -> None:
                 "seat": 0,
             },
         )
+    assert (
+        str(exc_info.value)
+        == f"ActionLiuJu.type is not supported: {wire_type}."
+    )
 
 
 @pytest.mark.parametrize("wire_type", [2, 3, 4])
