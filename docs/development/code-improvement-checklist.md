@@ -282,7 +282,7 @@ concrete event / operationの全観点レビューは後続として未完了の
 - [x] `event/zimo.py`: 残り枚数とドラ表示牌数はeventで検証し、非公開ツモ牌はdecode時に`None`へ変換する。自他の公開範囲、stepの連続性、参加seatと嶺上ツモの判定は直前の状態を持つreducerで検証する。現行の責務分担を維持し、暗槓直後の別seatのツモを拒否してsnapshotを保持する回帰テストを追加した。
 - [x] `event/dapai.py`: 打牌のドラ表示牌数は直接構築・デコードとも最大5枚とし、超過は`ValueError`で拒否する。空は更新なしを表す。立直とダブル立直の排他性はeventで保証し、自家のツモ切りと手牌の照合はreducerが行う。立直成立情報は後続イベントで扱う。
 - [x] `event/liqi_success.py`: 通信の点数と`failed`を保持し、供託は非負を要求する。通信上のseatの値域はデコード時に、実際の参加人数との対応はreducerで検証する。値型の境界を回帰テストで確認した。
-- [ ] `event/chi.py`: 上家制約、取得牌と consumed、赤牌正規化、直前打牌の解決を確認する。
+- [x] `event/chi.py`: eventは赤五を五として順子を判定し、牌の赤五表現を保持する。デコーダは消費牌の取得元を検証し、reducerは四麻・上家・直前打牌との対応を検証する。現行実装を維持し、赤五と不正な取得元の回帰テストを追加した。
 - [ ] `event/peng.py`: 取得元、同種牌、手牌消費、直前打牌の解決を確認する。
 - [ ] `event/daminggang.py`: 取得元、3 枚消費、lingshang 遷移、直前打牌の解決を確認する。
 - [ ] `event/angang.py`: 4 枚 canonicalization、手牌消費、lingshang 遷移を確認する。
