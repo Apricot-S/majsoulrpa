@@ -141,6 +141,13 @@ def test_get_state_applies_opponent_peng_and_liqi_success() -> None:
         (3, 2, ["5m", "5m", "5m"], ["5m", "5m", *(["4p"] * 11)]),
         (2, 3, ["5m", "5m", "5m"], ["5m", "5m", *(["4p"] * 11)]),
         (2, 2, ["6m", "6m", "6m"], ["6m", "6m", *(["4p"] * 11)]),
+        pytest.param(
+            2,
+            2,
+            ["5m", "5m", "0m"],
+            ["5m", "5m", *(["4p"] * 11)],
+            id="red-five-does-not-match-discarded-normal-five",
+        ),
         (2, 2, ["5m", "5m", "5m"], ["1m"] * 13),
     ],
 )
