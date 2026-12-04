@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import pytest
 from pydantic import JsonValue
 
@@ -65,6 +67,11 @@ def test_no_tile_event_from_dict() -> None:
             "hules_history": [{"seat": 1}],
         },
     )
+
+    with pytest.raises(ValueError, match="liujumanguan flag is inconsistent"):
+        replace(event, liujumanguan=False)
+    with pytest.raises(ValueError, match="liujumanguan flag is inconsistent"):
+        replace(event, scores=())
 
     assert event == NoTileEvent(
         action_step=8,

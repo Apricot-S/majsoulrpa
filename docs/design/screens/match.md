@@ -1295,6 +1295,9 @@ Sniffer の観測時刻は transport metadata であり、public event には保
 `HuleEvent` の和了者は座席ごとに一意とする。同じ座席が複数回現れる結果は、
 直接構築とデコードのどちらでもイベント構築時に `ValueError` となる。
 
+`NoTileEvent` の流し満貫フラグは、点数結果に対象座席が含まれるかと一致する必要がある。
+矛盾する結果は直接構築・デコードともイベント構築時に `ValueError` となる。
+
 ### instance-local store
 
 `MatchStateStore` は `MatchScreen` instance が所有し、normalized `MatchEvent` を immutable snapshot へ

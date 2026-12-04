@@ -885,13 +885,6 @@ class MatchStateStore:
             msg = "ActionNoTile must follow an unresolved final discard."
             raise ValueError(msg)
 
-        has_liujumanguan = any(
-            score.seat is not None for score in event.scores
-        )
-        if event.liujumanguan is not has_liujumanguan:
-            msg = "ActionNoTile liujumanguan flag is inconsistent."
-            raise ValueError(msg)
-
         total_delta_scores = [0] * player_count
         for score in event.scores:
             if score.old_scores != round_state.scores:

@@ -107,6 +107,10 @@ class NoTileEvent(_MatchEventBase):
                 raise ValueError(msg)
             score_seats.add(score.seat)
 
+        if self.liujumanguan is not bool(score_seats):
+            msg = "ActionNoTile liujumanguan flag is inconsistent."
+            raise ValueError(msg)
+
     @classmethod
     def from_dict(
         cls,
