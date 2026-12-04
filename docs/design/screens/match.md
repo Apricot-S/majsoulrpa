@@ -1292,6 +1292,9 @@ Sniffer の観測時刻は transport metadata であり、public event には保
 `action_step` で protobuf action との対応を検証できる。1 action 1 event なので別の event index は
 持たせない。
 
+`HuleEvent` の和了者は座席ごとに一意とする。同じ座席が複数回現れる結果は、
+直接構築とデコードのどちらでもイベント構築時に `ValueError` となる。
+
 ### instance-local store
 
 `MatchStateStore` は `MatchScreen` instance が所有し、normalized `MatchEvent` を immutable snapshot へ

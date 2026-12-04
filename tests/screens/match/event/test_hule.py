@@ -85,6 +85,22 @@ def test_hule_event_from_dict() -> None:
     )
 
 
+def test_hule_event_rejects_duplicate_winner_seat() -> None:
+    with pytest.raises(ValueError, match="winners must be unique"):
+        HuleEvent.from_dict(
+            3,
+            {
+                "hules": [_hule_data(seat=2, tile="1m")] * 2,
+                "old_scores": [25000] * 4,
+                "delta_scores": [0] * 4,
+                "scores": [25000] * 4,
+                "doras": ["3p"],
+                "gameend": None,
+                "baopai": 0,
+            },
+        )
+
+
 def test_hule_event_preserves_multiple_hules_in_message_order() -> None:
     data: dict[str, JsonValue] = {
         "hules": [

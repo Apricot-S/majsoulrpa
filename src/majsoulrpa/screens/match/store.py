@@ -796,10 +796,6 @@ class MatchStateStore:
             msg = "ActionHule score deltas must produce its scores."
             raise ValueError(msg)
 
-        hule_seats = tuple(hule.seat for hule in event.hules)
-        if len(hule_seats) != len(set(hule_seats)):
-            msg = "ActionHule winners must be unique."
-            raise ValueError(msg)
         for hule in event.hules:
             if hule.seat >= player_count:
                 msg = "A hule seat must identify a player."

@@ -144,6 +144,9 @@ class HuleEvent(_MatchEventBase):
         if not self.hules:
             msg = "hules must not be empty."
             raise ValueError(msg)
+        if len({hule.seat for hule in self.hules}) != len(self.hules):
+            msg = "ActionHule winners must be unique."
+            raise ValueError(msg)
         score_count = len(self.scores)
         if (
             score_count not in (3, 4)
