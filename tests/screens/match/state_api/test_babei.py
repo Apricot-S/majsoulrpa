@@ -104,7 +104,7 @@ def test_get_state_applies_self_hand_babei() -> None:
     assert state.round.pending_action_target == (0, "4z")
 
 
-def test_get_state_applies_lingshang_zimo_after_babei() -> None:
+def test_get_state_applies_consecutive_babei_and_replacement_draws() -> None:
     screen = _screen(
         _auth_game(player_count=3),
         _live_new_round_action(step=0, ju=1, scores=[35000] * 3),
@@ -119,9 +119,11 @@ def test_get_state_applies_lingshang_zimo_after_babei() -> None:
         _live_deal_action(
             step=4,
             seat=0,
-            tile="2p",
+            tile="4z",
             left_tile_count=53,
         ),
+        _live_babei_action(step=5, seat=0, moqie=True),
+        _live_deal_action(step=6, seat=0, tile="2p", left_tile_count=52),
     )
 
     asyncio.run(screen.before_callback())
@@ -129,6 +131,11 @@ def test_get_state_applies_lingshang_zimo_after_babei() -> None:
 
     assert isinstance(state.round.events[-1], ZimoEvent)
     assert state.round.zimopai == "2p"
+    assert state.round.babei == (
+        (Babei(moqie=True), Babei(moqie=True)),
+        (),
+        (),
+    )
     assert state.round.pending_action_target is None
     assert state.round.lingshang_zimo == (True, False, False)
 
