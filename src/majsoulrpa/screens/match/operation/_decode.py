@@ -3,6 +3,7 @@ from collections.abc import Mapping
 from pydantic import JsonValue
 
 from majsoulrpa.screens._json_fields import (
+    get_dict_list,
     get_int,
     get_optional_dict,
     get_str_list,
@@ -42,16 +43,8 @@ def decode_operation_specification(
         msg = "OptionalOperationList time must be nonnegative."
         raise ValueError(msg)
 
-    operation_list = operation.get("operation_list")
-    if not isinstance(operation_list, list):
-        msg = "OptionalOperationList.operation_list must be a list."
-        raise TypeError(msg)
-
     specifications: list[_MatchOperationSpecification] = []
-    for item in operation_list:
-        if not isinstance(item, dict):
-            msg = "OptionalOperationList.operation_list items must be objects."
-            raise TypeError(msg)
+    for item in get_dict_list(operation, "operation_list"):
         operation_type = get_int(item, "type")
         match operation_type:
             case 1:

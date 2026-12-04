@@ -1,5 +1,9 @@
 # 初回テストリスト
 
+## 操作候補リストのデコード境界
+
+- [x] operation_listの欠落・null・非配列・非object要素を共通のMessageDecodeErrorで拒否する
+
 ## 操作候補の公開境界
 
 - [x] operationパッケージの公開名はMatchOperationの全具象型・union・候補型に一致し、定義元と同一である

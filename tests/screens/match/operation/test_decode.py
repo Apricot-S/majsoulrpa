@@ -1,6 +1,7 @@
 import pytest
 from pydantic import JsonValue
 
+from majsoulrpa.screens.errors import MessageDecodeError
 from majsoulrpa.screens.match.operation._decode import (
     decode_operation_specification,
 )
@@ -468,6 +469,25 @@ def test_decode_absent_or_empty_operation_as_none(
     data: dict[str, JsonValue],
 ) -> None:
     assert decode_operation_specification(data) is None
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {},
+        {"operation_list": None},
+        {"operation_list": {}},
+        {"operation_list": ["synthetic"]},
+    ],
+    ids=["missing", "null", "non-list", "non-object-item"],
+)
+def test_decode_reports_invalid_operation_list_shape(
+    fields: dict[str, JsonValue],
+) -> None:
+    with pytest.raises(MessageDecodeError, match="operation_list"):
+        decode_operation_specification(
+            {"operation": {"time_add": 0, "time_fixed": 0, **fields}}
+        )
 
 
 @pytest.mark.parametrize(

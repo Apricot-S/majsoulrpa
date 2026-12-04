@@ -303,7 +303,7 @@ constructor の runtime invariant、live / restore 双方から同じ object が
 - [x] `operation/__init__.py`: exportは`MatchOperation`の全具象型、unionと候補型に限り、定義元と同一であることをテストで確認した。
 - [x] `operation/models.py`: immutableな操作のunionを維持する。`OperationCandidates`は等しい操作の重複を直接構築時に`ValueError`で拒否する。異なる操作と指定順は保持し、通信からの候補生成では従来どおり最初に現れた操作を残す。
 - [x] `operation/_specification.py`: デコード直後の禁止牌と組合せ順をimmutableな内部表現に保持する。取得牌・取得元・ツモ切りなどはイベントと適用後の手牌から確定するため、公開候補への変換はその時点で行う。フィールドを持たない指定も、変換の分岐と文脈の検証に使うため現行構成を維持する。
-- [ ] `operation/_decode.py`: operation list の strict decode、組合せ順、未知 type・不正 field の失敗を確認する。
+- [x] `operation/_decode.py`: 必須の`operation_list`は共通JSON helperで検証し、形の不整合は`MessageDecodeError`に揃える。空配列を候補なしとして扱い、正常な組合せ順と未知typeの整数診断を維持する。
 - [ ] `operation/_materialize.py`: current state/event との相関、手牌・fulu・seat 不変条件、候補重複除去を確認する。
 
 `_materialize.py` を分割する場合は、牌操作種別ごとの見た目ではなく、共有 validation と各 operation の
