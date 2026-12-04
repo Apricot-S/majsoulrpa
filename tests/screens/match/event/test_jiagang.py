@@ -62,6 +62,22 @@ def test_jiagang_event_rejects_noncanonical_consumed() -> None:
         )
 
 
+@pytest.mark.parametrize("count", [0, 5])
+def test_jiagang_event_accepts_dora_count_boundaries(count: int) -> None:
+    event = JiagangEvent.from_dict(
+        3, {"seat": 1, "type": 2, "tiles": "7z", "doras": ["4p"] * count}
+    )
+
+    assert event.dora_indicators == ("4p",) * count
+
+
+def test_jiagang_event_rejects_more_than_five_dora_indicators() -> None:
+    with pytest.raises(ValueError, match="at most five tiles"):
+        JiagangEvent.from_dict(
+            3, {"seat": 1, "type": 2, "tiles": "7z", "doras": ["4p"] * 6}
+        )
+
+
 @pytest.mark.parametrize("type_", [3, 4])
 def test_jiagang_event_rejects_other_action_types(type_: int) -> None:
     with pytest.raises(ValueError, match="identify jiagang"):
