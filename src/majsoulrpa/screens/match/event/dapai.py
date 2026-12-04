@@ -11,6 +11,7 @@ from majsoulrpa.screens._json_fields import (
     get_str_list,
 )
 from majsoulrpa.screens.match.event._base import _MatchEventBase
+from majsoulrpa.screens.match.event._constants import MAX_DORA_INDICATORS
 from majsoulrpa.screens.match.types import (
     Seat,
     Tile,
@@ -33,6 +34,9 @@ class DapaiEvent(_MatchEventBase):
         _MatchEventBase.__post_init__(self)
         if self.liqi and self.wliqi:
             msg = "liqi and wliqi must not both be true."
+            raise ValueError(msg)
+        if len(self.dora_indicators) > MAX_DORA_INDICATORS:
+            msg = "dora_indicators must contain at most five tiles."
             raise ValueError(msg)
 
     @classmethod

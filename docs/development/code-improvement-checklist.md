@@ -280,7 +280,7 @@ concrete event / operationの全観点レビューは後続として未完了の
 - [x] `event/start_match.py`: 対局開始イベントのstep 0制約はコンストラクタで保証する。従来は直接構築で受理された正のstepを`ValueError`で拒否する。最初の局の履歴にのみ含まれる役割と、デコード時の既知フィールドの拒否は既存の契約に従う。
 - [x] `event/new_round.py`: 配牌順を直接構築時にも検証する。局情報、点数配列の人数、ドラ表示牌数の検証を確認した。
 - [x] `event/zimo.py`: 残り枚数とドラ表示牌数はeventで検証し、非公開ツモ牌はdecode時に`None`へ変換する。自他の公開範囲、stepの連続性、参加seatと嶺上ツモの判定は直前の状態を持つreducerで検証する。現行の責務分担を維持し、暗槓直後の別seatのツモを拒否してsnapshotを保持する回帰テストを追加した。
-- [ ] `event/dapai.py`: discarded tile、moqie、liqi/wliqi、nested success との整合性を確認する。
+- [x] `event/dapai.py`: 打牌のドラ表示牌数は直接構築・デコードとも最大5枚とし、超過は`ValueError`で拒否する。空は更新なしを表す。立直とダブル立直の排他性はeventで保証し、自家のツモ切りと手牌の照合はreducerが行う。立直成立情報は後続イベントで扱う。
 - [ ] `event/liqi_success.py`: nested value object としての点数・供託・seat 更新を確認する。
 - [ ] `event/chi.py`: 上家制約、取得牌と consumed、赤牌正規化、直前打牌の解決を確認する。
 - [ ] `event/peng.py`: 取得元、同種牌、手牌消費、直前打牌の解決を確認する。

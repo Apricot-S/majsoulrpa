@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import pytest
 from pydantic import JsonValue
 
@@ -30,6 +32,28 @@ def test_dapai_event_from_dict() -> None:
         wliqi=False,
         dora_indicators=(validate_tile("3p"),),
     )
+
+
+def test_dapai_event_limits_dora_indicators() -> None:
+    data: dict[str, JsonValue] = {
+        "seat": 0,
+        "tile": "9s",
+        "moqie": False,
+        "is_liqi": False,
+        "is_wliqi": False,
+        "doras": [],
+    }
+    event = DapaiEvent.from_dict(2, data)
+    assert event.dora_indicators == ()
+
+    data["doras"] = ["3p"] * 5
+    assert len(DapaiEvent.from_dict(2, data).dora_indicators) == 5
+
+    data["doras"] = ["3p"] * 6
+    with pytest.raises(ValueError, match="at most five"):
+        DapaiEvent.from_dict(2, data)
+    with pytest.raises(ValueError, match="at most five"):
+        replace(event, dora_indicators=(validate_tile("3p"),) * 6)
 
 
 @pytest.mark.parametrize(
