@@ -63,6 +63,11 @@ class MatchStateStore:
         if self._state is not None:
             msg = "Match state store is already initialized."
             raise RuntimeError(msg)
+        expected_step = 0 if start_match_event is None else 1
+        if new_round_event.action_step != expected_step:
+            msg = f"Initial ActionNewRound must be step {expected_step}."
+            raise ValueError(msg)
+
         events = (
             (start_match_event, new_round_event)
             if start_match_event is not None

@@ -1,6 +1,11 @@
 import pytest
 
-from majsoulrpa.screens.match import LiujuEvent, LiujuType, NewRoundEvent
+from majsoulrpa.screens.match import (
+    LiujuEvent,
+    LiujuType,
+    NewRoundEvent,
+    StartMatchEvent,
+)
 from majsoulrpa.screens.match._action import decode_live_action
 from majsoulrpa.screens.match._metadata import decode_match_metadata
 from majsoulrpa.screens.match.store import MatchStateStore
@@ -9,6 +14,35 @@ from tests.screens.match._support import (
     _auth_game,
     _live_new_round_action,
 )
+
+
+@pytest.mark.parametrize(
+    ("start", "expected_step"),
+    [(None, 0), (StartMatchEvent(action_step=0), 1)],
+    ids=["without-start", "with-start"],
+)
+def test_initialize_rejects_inconsistent_opening_step(
+    start: StartMatchEvent | None, expected_step: int
+) -> None:
+    metadata = decode_match_metadata(_auth_game(), SELF_ACCOUNT_ID)
+    invalid, _, _ = decode_live_action(
+        _live_new_round_action(step=1 - expected_step)
+    )
+    valid, _, _ = decode_live_action(
+        _live_new_round_action(step=expected_step)
+    )
+    assert isinstance(invalid, NewRoundEvent)
+    assert isinstance(valid, NewRoundEvent)
+    store = MatchStateStore()
+
+    with pytest.raises(ValueError, match=f"must be step {expected_step}"):
+        store.initialize(metadata, start, invalid, None)
+
+    assert store.state is None
+    state = store.initialize(metadata, start, valid, None)
+    assert state.round.events == (
+        (valid,) if start is None else (start, valid)
+    )
 
 
 def test_finished_round_rejects_another_event_and_accepts_next_round() -> None:
