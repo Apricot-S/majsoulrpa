@@ -16,14 +16,24 @@ from majsoulrpa.screens.match.operation._materialize import (
 )
 
 
-def test_chi_materialization_expands_each_combination_in_wire_order() -> None:
+@pytest.mark.parametrize(
+    "combinations",
+    [
+        ["3m|4m", "4m|6m", "6m|7m"],
+        ["3m|4m", "4m|6m", "3m|4m", "6m|7m"],
+    ],
+    ids=["distinct", "duplicate"],
+)
+def test_chi_materialization_preserves_first_occurrence_order(
+    combinations: list[str],
+) -> None:
     specification = decode_operation_specification(
         {
             "operation": {
                 "operation_list": [
                     {
                         "type": 2,
-                        "combination": ["3m|4m", "4m|6m", "6m|7m"],
+                        "combination": [*combinations],
                     }
                 ],
                 "time_add": 20000,

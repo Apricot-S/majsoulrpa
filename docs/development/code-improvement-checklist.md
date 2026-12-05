@@ -304,7 +304,7 @@ constructor の runtime invariant、live / restore 双方から同じ object が
 - [x] `operation/models.py`: immutableな操作のunionを維持する。`OperationCandidates`は等しい操作の重複を直接構築時に`ValueError`で拒否する。異なる操作と指定順は保持し、通信からの候補生成では従来どおり最初に現れた操作を残す。
 - [x] `operation/_specification.py`: デコード直後の禁止牌と組合せ順をimmutableな内部表現に保持する。取得牌・取得元・ツモ切りなどはイベントと適用後の手牌から確定するため、公開候補への変換はその時点で行う。フィールドを持たない指定も、変換の分岐と文脈の検証に使うため現行構成を維持する。
 - [x] `operation/_decode.py`: 必須の`operation_list`は共通JSON helperで検証し、形の不整合は`MessageDecodeError`に揃える。空配列を候補なしとして扱い、正常な組合せ順と未知typeの整数診断を維持する。
-- [ ] `operation/_materialize.py`: current state/event との相関、手牌・fulu・seat 不変条件、候補重複除去を確認する。
+- [x] `operation/_materialize.py`: 操作種別ごとに直前イベント、手牌、副露、座席の必要条件を確認して候補を組み立てる。既存の構成を維持し、チーの重複候補を最初の出現順で一つにまとめ、スキップを末尾に置くことを回帰テストで確認した。
 
 `_materialize.py` を分割する場合は、牌操作種別ごとの見た目ではなく、共有 validation と各 operation の
 独立した invariant が明確に分かれるかを基準にする。
