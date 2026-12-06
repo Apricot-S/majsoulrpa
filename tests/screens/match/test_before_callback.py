@@ -244,3 +244,41 @@ def test_match_screen_initialization_times_out_with_screenshot(
 
     assert exc_info.value.screenshot == b"timeout-screenshot"
     assert browser.events == ["move_mouse", "screenshot"]
+
+
+def test_initialization_propagates_receive_timeout(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    error = TimeoutError("synthetic receive timeout")
+
+    async def receive() -> DecodedSnifferMessage:
+        raise error
+
+    browser = BrowserControllerSpy(b"synthetic")
+    screen = MatchScreen(ScreenContext(browser=browser, rng=Random(0)))
+    monkeypatch.setattr(screen, "_get_sniffer_message", receive)
+
+    with pytest.raises(TimeoutError, match="synthetic receive timeout") as exc:
+        asyncio.run(screen.before_callback())
+
+    assert exc.value is error
+    assert browser.events == ["move_mouse"]
+
+
+def test_initialization_propagates_caller_deadline(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        match_screen_module, "MATCH_INITIALIZATION_TIMEOUT_SECONDS", 60.0
+    )
+    browser = BrowserControllerSpy(b"synthetic")
+    screen = MatchScreen(ScreenContext(browser=browser, rng=Random(0)))
+
+    async def initialize() -> None:
+        async with asyncio.timeout(0):
+            await screen.before_callback()
+
+    with pytest.raises(TimeoutError):
+        asyncio.run(initialize())
+
+    assert browser.events == ["move_mouse"]
