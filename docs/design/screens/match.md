@@ -63,6 +63,10 @@ framework が試合終了として補完しない。早期 return を検出す�
 
 ### state 待機と自動進行
 
+次局のイベントを適用した後に画面の確認が中断された場合、次の `get_state()` は
+次局の表示を確認してから状態を返す。`wait_for_state_change()` と `operate()` も
+状態取得を通じてこの確認を再開する。
+
 結果画面を進めるための専用operation APIは設けない。RoomScreenと同じstate待機APIが、
 渡されたsnapshotに応じて通常のmessage待機または局終了後の自動進行を行う。
 

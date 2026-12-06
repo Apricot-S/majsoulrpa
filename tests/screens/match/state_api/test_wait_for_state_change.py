@@ -1064,6 +1064,37 @@ def test_round_transition_timeout_restores_exit_messages_in_order() -> None:
     asyncio.run(run())
 
 
+def test_next_round_screen_wait_resumes_after_timeout() -> None:
+    next_round = _live_new_round_action(step=0, ju=1)
+    messages = _message_queue(
+        _auth_game(),
+        _live_new_round_action(step=0),
+        _live_liuju_action(step=1, type_=1, seat=0),
+        next_round,
+    )
+    browser = BrowserControllerSpy(
+        _synthetic_blank_screenshot(), _next_round_screen()
+    )
+    screen = _screen(browser, messages)
+
+    async def run() -> None:
+        await screen.before_callback()
+        terminal = await screen.get_state()
+
+        with pytest.raises(TimeoutError):
+            async with asyncio.timeout(0):
+                await screen._wait_for_round_transition()
+
+        assert browser.events.count("screenshot") == 1
+        updated = await screen.wait_for_state_change(terminal)
+        assert updated is not None
+        assert updated.version == terminal.version + 1
+        assert updated.round.generation == terminal.round.generation + 1
+        assert browser.events.count("screenshot") == 2
+
+    asyncio.run(run())
+
+
 def _screen(
     browser: BrowserControllerSpy,
     messages: SnifferMessageQueue,

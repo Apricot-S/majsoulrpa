@@ -274,6 +274,7 @@ class MatchScreen(Screen):
         self._operation_candidates_observed_at: dt.datetime | None = None
         self._state_store = MatchStateStore()
         self._game_end_notified = False
+        self._next_round_screen_pending = False
 
     @classmethod
     @override
@@ -306,6 +307,8 @@ class MatchScreen(Screen):
     @_requires_active
     async def get_state(self) -> MatchState:
         state = self._get_match_state()
+        if self._next_round_screen_pending:
+            await self._wait_for_next_round_screen()
         if self._is_round_terminal_state(state):
             return state
         while (message := self._get_sniffer_message_nowait()) is not None:
@@ -1457,6 +1460,7 @@ class MatchScreen(Screen):
                 )
                 state = self._get_match_state()
                 if not self._is_round_terminal_state(state):
+                    self._next_round_screen_pending = True
                     await self._wait_for_next_round_screen()
                     return state
         finally:
@@ -1580,6 +1584,7 @@ class MatchScreen(Screen):
         while True:
             screenshot = await self.context.browser.screenshot()
             if self._matches_seat_indicator(screenshot):
+                self._next_round_screen_pending = False
                 return
             await asyncio.sleep(
                 OPERATION_BUTTON_DETECTION_RETRY_INTERVAL_SECONDS
