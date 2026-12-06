@@ -262,6 +262,7 @@
   - [x] 局終了後は次局開始だけを受理する。連番でも終了済みの局へのイベントを拒否し、直前のsnapshotを保持する。続く正しい次局ではgenerationとversionを進める。
   - restoreと再同期の実装は現行のScreen／storeに未接続。liveのstep整列はScreenが受信キュー上で行い、storeは適用時に連番を検証する。restore時のatomic commitと巻き戻り防止は既存のテスト計画に残す。
 - [ ] `screens/match/screen.py`: bootstrap、fresh/recovery 判定、message buffering、callback lifecycle、画面操作が一つの責務へ混在していないか確認する。
+  - [x] 局終了後の遷移待ちで終局通知より早く受信した復帰メッセージを保留し、受信順でキューへ戻す。終局確認後に同じメッセージを次の画面へ渡すことを確認した。
   - [x] 対局情報が後着する初期化でも、初局イベントの打牌候補と受信時刻を保持する。受信時刻が異なる合成メッセージで確認した。
   - [x] 初期化独自の期限だけを画面画像付き不整合例外に変換する。受信側のTimeoutErrorと呼び出し側の期限切れでは画面画像を取得せず、元のエラーを伝播することを確認した。
   - [x] `NotifyGameEndResult`は受信方向のNoticeを要求し、誤った種別・方向では対局終了を記録する前にscreenshot付き不整合例外にする。

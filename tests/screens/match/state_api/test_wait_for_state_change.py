@@ -174,8 +174,11 @@ def test_wait_for_state_change_clicks_liuju_and_match_result_confirmations(
     assert len(browser.clicked_points) == 3
 
 
+@pytest.mark.parametrize("early_return", [False, True])
 def test_match_result_wait_puts_back_fetch_room_and_clicks_confirmation(
     monkeypatch: pytest.MonkeyPatch,
+    *,
+    early_return: bool,
 ) -> None:
     confirmation = _synthetic_template_screenshot(
         template_path=LIUJU_CONFIRM_TEMPLATE_PATH,
@@ -185,12 +188,15 @@ def test_match_result_wait_puts_back_fetch_room_and_clicks_confirmation(
         ".lq.Lobby.fetchRoom",
         response={"room": {}},
     )
+    game_end = _notice(".lq.NotifyGameEndResult")
+    exit_messages = (
+        (fetch_room, game_end) if early_return else (game_end, fetch_room)
+    )
     messages = _message_queue(
         _auth_game(),
         _live_new_round_action(step=0, ju=0),
         _live_liuju_action(step=1, type_=1, seat=0),
-        ".lq.NotifyGameEndResult",
-        fetch_room,
+        *exit_messages,
     )
     browser = BrowserControllerSpy(
         confirmation,

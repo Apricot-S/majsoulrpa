@@ -1453,18 +1453,26 @@ class MatchScreen(Screen):
             )
 
     async def _wait_for_round_transition(self) -> MatchState | None:
-        while not self._game_end_notified:
-            message = await self._get_sniffer_message()
-            await self._apply_match_message_with_screen_errors(
-                message,
-                inconsistent_message=(
-                    "Match state update failed while changing rounds."
-                ),
-            )
-            state = self._get_match_state()
-            if not self._is_round_terminal_state(state):
-                await self._wait_for_next_round_screen()
-                return state
+        exit_messages: list[DecodedSnifferMessage] = []
+        try:
+            while not self._game_end_notified:
+                message = await self._get_sniffer_message()
+                if message.raw.name in _MATCH_EXIT_MESSAGE_NAMES:
+                    exit_messages.append(message)
+                    continue
+                await self._apply_match_message_with_screen_errors(
+                    message,
+                    inconsistent_message=(
+                        "Match state update failed while changing rounds."
+                    ),
+                )
+                state = self._get_match_state()
+                if not self._is_round_terminal_state(state):
+                    await self._wait_for_next_round_screen()
+                    return state
+        finally:
+            if exit_messages:
+                self._prepend_sniffer_messages(exit_messages)
 
         await self._click_match_result_confirmation()
         self._mark_stale()
