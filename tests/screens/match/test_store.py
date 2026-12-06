@@ -13,6 +13,7 @@ from majsoulrpa.screens.match.store import MatchStateStore
 from tests.screens.match._support import (
     SELF_ACCOUNT_ID,
     _auth_game,
+    _live_discard_action,
     _live_new_round_action,
 )
 
@@ -44,6 +45,35 @@ def test_initialize_rejects_inconsistent_opening_step(
     assert state.round.events == (
         (valid,) if start is None else (start, valid)
     )
+
+
+@pytest.mark.parametrize(
+    "invalid_step", [1, 0, 3], ids=["duplicate", "rollback", "gap"]
+)
+def test_invalid_live_step_preserves_snapshot(invalid_step: int) -> None:
+    metadata = decode_match_metadata(_auth_game(), SELF_ACCOUNT_ID)
+    opening, _, _ = decode_live_action(_live_new_round_action(step=0, ju=1))
+    assert isinstance(opening, NewRoundEvent)
+    store = MatchStateStore()
+    store.initialize(metadata, None, opening, None)
+    discard, _, _ = decode_live_action(
+        _live_discard_action(step=1, seat=1, tile="1m", moqie=False)
+    )
+    before = store.apply_event(discard, None)
+    terminal = LiujuEvent(
+        action_step=2, type=LiujuType.SIFENGLIANDA, seat=None
+    )
+    invalid = LiujuEvent(
+        action_step=invalid_step, type=terminal.type, seat=None
+    )
+
+    with pytest.raises(ValueError, match="must follow the current round step"):
+        store.apply_event(invalid, None)
+
+    assert store.state is before
+    updated = store.apply_event(terminal, None)
+    assert updated.version == before.version + 1
+    assert updated.round.events == (*before.round.events, terminal)
 
 
 def test_finished_round_rejects_another_event_and_accepts_next_round() -> None:
