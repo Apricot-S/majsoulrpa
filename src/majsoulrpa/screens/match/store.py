@@ -42,7 +42,51 @@ from majsoulrpa.screens.match.state import (
     Peng,
     RoundState,
 )
-from majsoulrpa.screens.match.types import Tile
+from majsoulrpa.screens.match.types import Seat, Tile
+
+
+def _build_round(
+    event: NewRoundEvent,
+    operation_specification: _OperationCandidatesSpecification | None,
+    self_seat: Seat,
+    player_count: int,
+    *,
+    generation: int,
+    events: tuple[MatchEvent, ...],
+) -> RoundState:
+    operation_candidates = materialize_operation_candidates(
+        operation_specification,
+        event,
+        event.shoupai,
+        event.zimopai,
+        (),
+        self_seat,
+        player_count,
+    )
+    return RoundState(
+        generation=generation,
+        step=event.action_step,
+        chang=event.chang,
+        ju=event.ju,
+        ben=event.ben,
+        liqibang=event.liqibang,
+        dora_indicators=event.dora_indicators,
+        left_tile_count=event.left_tile_count,
+        scores=event.scores,
+        shoupai=event.shoupai,
+        zimopai=event.zimopai,
+        he=tuple(() for _ in range(player_count)),
+        fulu=tuple(() for _ in range(player_count)),
+        babei=tuple(() for _ in range(player_count)),
+        liqi=(False,) * player_count,
+        wliqi=(False,) * player_count,
+        first_draw=(True,) * player_count,
+        yifa=(False,) * player_count,
+        lingshang_zimo=(False,) * player_count,
+        pending_action_target=None,
+        operation_candidates=operation_candidates,
+        events=events,
+    )
 
 
 class MatchStateStore:
@@ -73,38 +117,12 @@ class MatchStateStore:
             if start_match_event is not None
             else (new_round_event,)
         )
-        player_count = len(metadata.players)
-        operation_candidates = materialize_operation_candidates(
-            operation_specification,
+        round_state = _build_round(
             new_round_event,
-            new_round_event.shoupai,
-            new_round_event.zimopai,
-            (),
+            operation_specification,
             metadata.self_seat,
-            player_count,
-        )
-        round_state = RoundState(
+            len(metadata.players),
             generation=1,
-            step=new_round_event.action_step,
-            chang=new_round_event.chang,
-            ju=new_round_event.ju,
-            ben=new_round_event.ben,
-            liqibang=new_round_event.liqibang,
-            dora_indicators=new_round_event.dora_indicators,
-            left_tile_count=new_round_event.left_tile_count,
-            scores=new_round_event.scores,
-            shoupai=new_round_event.shoupai,
-            zimopai=new_round_event.zimopai,
-            he=tuple(() for _ in range(player_count)),
-            fulu=tuple(() for _ in range(player_count)),
-            babei=tuple(() for _ in range(player_count)),
-            liqi=(False,) * player_count,
-            wliqi=(False,) * player_count,
-            first_draw=(True,) * player_count,
-            yifa=(False,) * player_count,
-            lingshang_zimo=(False,) * player_count,
-            pending_action_target=None,
-            operation_candidates=operation_candidates,
             events=events,
         )
         self._state = MatchState(
@@ -180,38 +198,12 @@ class MatchStateStore:
             msg = "ActionNewRound scores must match the previous round."
             raise ValueError(msg)
 
-        player_count = len(state.players)
-        operation_candidates = materialize_operation_candidates(
-            operation_specification,
+        next_round = _build_round(
             event,
-            event.shoupai,
-            event.zimopai,
-            (),
+            operation_specification,
             state.self_seat,
-            player_count,
-        )
-        next_round = RoundState(
+            len(state.players),
             generation=previous_round.generation + 1,
-            step=event.action_step,
-            chang=event.chang,
-            ju=event.ju,
-            ben=event.ben,
-            liqibang=event.liqibang,
-            dora_indicators=event.dora_indicators,
-            left_tile_count=event.left_tile_count,
-            scores=event.scores,
-            shoupai=event.shoupai,
-            zimopai=event.zimopai,
-            he=tuple(() for _ in range(player_count)),
-            fulu=tuple(() for _ in range(player_count)),
-            babei=tuple(() for _ in range(player_count)),
-            liqi=(False,) * player_count,
-            wliqi=(False,) * player_count,
-            first_draw=(True,) * player_count,
-            yifa=(False,) * player_count,
-            lingshang_zimo=(False,) * player_count,
-            pending_action_target=None,
-            operation_candidates=operation_candidates,
             events=(event,),
         )
         self._state = replace(
