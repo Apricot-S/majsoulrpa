@@ -419,7 +419,13 @@ def test_operate_rejects_unexpected_state_event(
         )
 
     assert exc_info.value.screenshot == b"synthetic-screenshot"
-    assert asyncio.run(screen.get_state()).version == 2
+    current = asyncio.run(screen.get_state())
+    assert current.version == 2
+    observed = current.round.events[-1]
+    assert isinstance(observed, DapaiEvent)
+    assert (observed.seat, observed.tile) == (seat, tile)
+    assert current.round.he[seat][-1].tile == tile
+    assert len(browser.clicked_points) == 1
 
 
 def test_operate_rejects_stale_screen_without_clicking() -> None:
