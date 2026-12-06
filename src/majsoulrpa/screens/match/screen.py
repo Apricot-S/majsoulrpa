@@ -344,25 +344,19 @@ class MatchScreen(Screen):
             if not isinstance(event, HuleEvent | NoTileEvent | LiujuEvent):
                 msg = "A terminal match state must end with a terminal event."
                 raise RuntimeError(msg)
-            deferred_game_end_notifications: list[DecodedSnifferMessage] = []
+            deferred_exit_messages: list[DecodedSnifferMessage] = []
             try:
                 if await self._advance_terminal_event_screen(
                     event,
-                    deferred_game_end_notifications=(
-                        deferred_game_end_notifications
-                    ),
+                    deferred_exit_messages=(deferred_exit_messages),
                 ):
                     await self._click_result_confirmation_or_wait(
                         self.ROUND_RESULT_CONFIRM_TEMPLATE,
-                        deferred_game_end_notifications=(
-                            deferred_game_end_notifications
-                        ),
+                        deferred_exit_messages=(deferred_exit_messages),
                     )
             finally:
-                if deferred_game_end_notifications:
-                    self._prepend_sniffer_messages(
-                        deferred_game_end_notifications
-                    )
+                if deferred_exit_messages:
+                    self._prepend_sniffer_messages(deferred_exit_messages)
             return await self._wait_for_round_transition()
 
         while True:
@@ -1203,9 +1197,7 @@ class MatchScreen(Screen):
         self,
         *,
         additional_progress_message_names: frozenset[str] = frozenset(),
-        deferred_game_end_notifications: (
-            list[DecodedSnifferMessage] | None
-        ) = None,
+        deferred_exit_messages: (list[DecodedSnifferMessage] | None) = None,
         reject_confirm_new_round: bool = False,
         observed_message_names: set[str] | None = None,
     ) -> bool:
@@ -1225,25 +1217,26 @@ class MatchScreen(Screen):
                     "The winning confirmation screen did not advance.",
                     cause=error,
                 )
-            if (
-                deferred_game_end_notifications is not None
-                and message.raw.name == _GAME_END_NOTIFICATION_NAME
-                and self._is_inbound_notice(message)
+            if deferred_exit_messages is not None and (
+                message.raw.name in _MATCH_EXIT_MESSAGE_NAMES
+                or (
+                    message.raw.name == _GAME_END_NOTIFICATION_NAME
+                    and self._is_inbound_notice(message)
+                )
             ):
-                # The game-end notification can precede the result
-                # confirmation UI. Defer state handling until the
-                # required confirmation interaction has finished.
-                deferred_game_end_notifications.append(message)
+                # Keep early exit messages in arrival order until the
+                # required result confirmation interaction has finished.
+                deferred_exit_messages.append(message)
                 continue
             if (
                 message.raw.name == ACTION_PROTOTYPE_NAME
                 or message.raw.name in additional_progress_message_names
             ):
-                if deferred_game_end_notifications is not None:
+                if deferred_exit_messages is not None:
                     self._prepend_sniffer_messages(
-                        [*deferred_game_end_notifications, message],
+                        [*deferred_exit_messages, message],
                     )
-                    deferred_game_end_notifications.clear()
+                    deferred_exit_messages.clear()
                 else:
                     self._prepend_sniffer_message(message)
                 return True
@@ -1298,7 +1291,7 @@ class MatchScreen(Screen):
         self,
         event: HuleEvent | NoTileEvent | LiujuEvent,
         *,
-        deferred_game_end_notifications: list[DecodedSnifferMessage],
+        deferred_exit_messages: list[DecodedSnifferMessage],
     ) -> bool:
         match event:
             case HuleEvent():
@@ -1322,9 +1315,7 @@ class MatchScreen(Screen):
         for template, reject_confirm_new_round in confirmations:
             if not await self._click_result_confirmation_or_wait(
                 template,
-                deferred_game_end_notifications=(
-                    deferred_game_end_notifications
-                ),
+                deferred_exit_messages=(deferred_exit_messages),
                 reject_confirm_new_round=reject_confirm_new_round,
             ):
                 return False
@@ -1334,16 +1325,14 @@ class MatchScreen(Screen):
         self,
         template: TemplateMatcher,
         *,
-        deferred_game_end_notifications: list[DecodedSnifferMessage],
+        deferred_exit_messages: list[DecodedSnifferMessage],
         reject_confirm_new_round: bool = False,
     ) -> bool:
         while True:
             if await self.click_template_if_present(template):
                 return True
             if await self._prepend_pending_action_while_waiting_for_ui(
-                deferred_game_end_notifications=(
-                    deferred_game_end_notifications
-                ),
+                deferred_exit_messages=(deferred_exit_messages),
                 reject_confirm_new_round=reject_confirm_new_round,
             ):
                 # The confirmation screen can advance automatically

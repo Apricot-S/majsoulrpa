@@ -53,6 +53,7 @@ def test_ui_progress_is_restored_before_remaining_prepend_messages(
     notifications = (
         [
             _notice(".lq.NotifyGameEndResult"),
+            _request_response(".lq.Lobby.fetchRoom", {}),
             _notice(".lq.NotifyGameEndResult"),
         ]
         if with_deferred_notifications
@@ -68,7 +69,7 @@ def test_ui_progress_is_restored_before_remaining_prepend_messages(
     assert (
         asyncio.run(
             screen._prepend_pending_action_while_waiting_for_ui(
-                deferred_game_end_notifications=deferred
+                deferred_exit_messages=deferred
                 if with_deferred_notifications
                 else None,
             )
@@ -109,7 +110,7 @@ def test_ui_wait_rejects_invalid_game_end_message() -> None:
     ):
         asyncio.run(
             screen._prepend_pending_action_while_waiting_for_ui(
-                deferred_game_end_notifications=deferred,
+                deferred_exit_messages=deferred,
             )
         )
 
