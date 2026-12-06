@@ -1035,6 +1035,35 @@ def test_reorder_timeout_restores_buffered_actions_in_arrival_order() -> None:
     asyncio.run(run())
 
 
+def test_round_transition_timeout_restores_exit_messages_in_order() -> None:
+    room = _request_response(".lq.Lobby.fetchRoom", {})
+    contest = _request_response(".lq.Lobby.enterCustomizedContest", {})
+    messages = _message_queue(
+        _auth_game(),
+        _live_new_round_action(step=0),
+        _live_liuju_action(step=1, type_=1, seat=0),
+        room,
+        contest,
+    )
+    screen = _screen(BrowserControllerSpy(b"synthetic"), messages)
+
+    async def run() -> None:
+        await screen.before_callback()
+        terminal = await screen.get_state()
+        assert isinstance(terminal.round.events[-1], LiujuEvent)
+
+        with pytest.raises(TimeoutError):
+            async with asyncio.timeout(0):
+                await screen._wait_for_round_transition()
+
+        assert messages.get_nowait() is room
+        assert messages.get_nowait() is contest
+        assert messages.get_nowait() is None
+        assert await screen.get_state() is terminal
+
+    asyncio.run(run())
+
+
 def _screen(
     browser: BrowserControllerSpy,
     messages: SnifferMessageQueue,
