@@ -254,6 +254,7 @@
   - stateはI/O・runtimeへの依存とログを持たず、rank・participant・牌・event・operationはimmutableな値として保持する。検証済みSeat / Tileは再検証せず、event全履歴の整合性・versionの単調増加・terminal遷移はreducer側へ残す。元のsnapshotを持たないconstructorへ履歴検証を重複させない。
   - `None`は未取得ツモ牌・未解決対象なし・候補なしを表す必須nullable fieldで、便宜的なdefaultはない。既存dataclassの位置指定を維持し、多数のfieldは既存の呼び出しどおり名前を付けて構築する。引数指定の強制変更や追加のDTO・抽象化は行わない。wire schema・生成物・画像資産への変更はない。
 - [ ] `screens/match/store.py`: live と restore の同一 reducer、atomic restore、step reorder、rollback 禁止、状態更新の責務境界を確認する。
+  - [x] 局中のstep検証をapply_eventの分岐前に集約した。不連続なstepは`ValueError`で拒否し、診断は期待値と受信値を示す。次局開始のstep 0は専用経路で検証する。
   - [x] 局中のstep重複・巻き戻り・欠落でsnapshotを保持し、正しい次のstepを適用すると履歴とversionが一度だけ進むことをstoreの回帰テストで確認した。
   - [x] 初局と次局で局状態の構築を共有し、河・副露・北抜き・局内フラグの初期値を一か所で定義する。履歴と世代は各開始経路で決め、候補生成が成功してからsnapshotを更新する。
   - [x] 次局の候補生成に失敗した場合は前局のsnapshotを保持する。修正した入力を適用した時点でversionとgenerationを一度だけ進めることを回帰テストで確認した。

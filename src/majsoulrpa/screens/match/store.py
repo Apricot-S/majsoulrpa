@@ -151,6 +151,16 @@ class MatchStateStore:
                 raise ValueError(msg)
 
         match event:
+            case StartMatchEvent():
+                msg = "A match initialization event cannot be applied again."
+                raise ValueError(msg)
+
+        expected_step = state.round.step + 1
+        if event.action_step != expected_step:
+            msg = f"Expected step {expected_step}, got {event.action_step}."
+            raise ValueError(msg)
+
+        match event:
             case ZimoEvent():
                 return self._apply_zimo(event, operation_specification)
             case DapaiEvent():
@@ -173,9 +183,6 @@ class MatchStateStore:
                 return self._apply_hule(event)
             case NoTileEvent():
                 return self._apply_no_tile(event)
-            case StartMatchEvent():
-                msg = "A match initialization event cannot be applied again."
-                raise ValueError(msg)
         assert_never(event)
 
     def _apply_new_round(
@@ -220,9 +227,6 @@ class MatchStateStore:
     ) -> MatchState:
         state = self._require_state()
         round_state = state.round
-        if event.action_step != round_state.step + 1:
-            msg = "ActionDealTile step must follow the current round step."
-            raise ValueError(msg)
         if event.seat >= len(state.players):
             msg = "ActionDealTile seat must identify a player."
             raise ValueError(msg)
@@ -307,9 +311,6 @@ class MatchStateStore:
     ) -> MatchState:
         state = self._require_state()
         round_state = state.round
-        if event.action_step != round_state.step + 1:
-            msg = "ActionDiscardTile step must follow the current round step."
-            raise ValueError(msg)
         if event.seat >= len(state.players):
             msg = "ActionDiscardTile seat must identify a player."
             raise ValueError(msg)
@@ -454,11 +455,6 @@ class MatchStateStore:
         state = self._require_state()
         round_state = state.round
         player_count = len(state.players)
-        if event.action_step != round_state.step + 1:
-            msg = (
-                "ActionAnGangAddGang step must follow the current round step."
-            )
-            raise ValueError(msg)
         if event.seat >= player_count:
             msg = "ActionAnGangAddGang seat must identify a player."
             raise ValueError(msg)
@@ -541,11 +537,6 @@ class MatchStateStore:
         state = self._require_state()
         round_state = state.round
         player_count = len(state.players)
-        if event.action_step != round_state.step + 1:
-            msg = (
-                "ActionAnGangAddGang step must follow the current round step."
-            )
-            raise ValueError(msg)
         if event.seat >= player_count:
             msg = "ActionAnGangAddGang seat must identify a player."
             raise ValueError(msg)
@@ -655,9 +646,6 @@ class MatchStateStore:
         if player_count != 3:  # noqa: PLR2004
             msg = "ActionBaBei is only valid in a three-player match."
             raise ValueError(msg)
-        if event.action_step != round_state.step + 1:
-            msg = "ActionBaBei step must follow the current round step."
-            raise ValueError(msg)
         if event.seat >= player_count:
             msg = "ActionBaBei seat must identify a player."
             raise ValueError(msg)
@@ -735,9 +723,6 @@ class MatchStateStore:
         state = self._require_state()
         round_state = state.round
         player_count = len(state.players)
-        if event.action_step != round_state.step + 1:
-            msg = "ActionLiuJu step must follow the current round step."
-            raise ValueError(msg)
         if event.type is LiujuType.JIUZHONGJIUPAI:
             if event.seat is None or event.seat >= player_count:
                 msg = "A jiuzhongjiupai seat must identify a player."
@@ -772,9 +757,6 @@ class MatchStateStore:
         state = self._require_state()
         round_state = state.round
         player_count = len(state.players)
-        if event.action_step != round_state.step + 1:
-            msg = "ActionHule step must follow the current round step."
-            raise ValueError(msg)
         if len(event.scores) != player_count:
             msg = "ActionHule scores must identify every player."
             raise ValueError(msg)
@@ -866,9 +848,6 @@ class MatchStateStore:
         state = self._require_state()
         round_state = state.round
         player_count = len(state.players)
-        if event.action_step != round_state.step + 1:
-            msg = "ActionNoTile step must follow the current round step."
-            raise ValueError(msg)
         if len(event.players) != player_count:
             msg = "ActionNoTile players must identify every player."
             raise ValueError(msg)
@@ -922,9 +901,6 @@ class MatchStateStore:
         state = self._require_state()
         round_state = state.round
         player_count = len(state.players)
-        if event.action_step != round_state.step + 1:
-            msg = "ActionChiPengGang step must follow the current round step."
-            raise ValueError(msg)
         if event.seat >= player_count or event.from_seat >= player_count:
             msg = "ActionChiPengGang seats must identify players."
             raise ValueError(msg)

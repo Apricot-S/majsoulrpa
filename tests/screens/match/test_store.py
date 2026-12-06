@@ -67,7 +67,8 @@ def test_invalid_live_step_preserves_snapshot(invalid_step: int) -> None:
         action_step=invalid_step, type=terminal.type, seat=None
     )
 
-    with pytest.raises(ValueError, match="must follow the current round step"):
+    diagnostic = f"Expected step 2, got {invalid_step}"
+    with pytest.raises(ValueError, match=diagnostic):
         store.apply_event(invalid, None)
 
     assert store.state is before
