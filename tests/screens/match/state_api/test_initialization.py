@@ -1,16 +1,19 @@
 import asyncio
 import logging
-from dataclasses import FrozenInstanceError
+from dataclasses import FrozenInstanceError, replace
+from datetime import timedelta
 from random import Random
 from types import SimpleNamespace
 
 import pytest
 
+from majsoulrpa.assets.protocol import liqi_pb2
 from majsoulrpa.screens.errors import (
     ScreenInconsistentMessageError,
     ScreenUnexpectedStateError,
 )
 from majsoulrpa.screens.match import (
+    DapaiOperation,
     MatchOrigin,
     MatchRank,
     MatchScreen,
@@ -217,7 +220,24 @@ def test_match_screen_rejects_nonzero_mode_id_for_friendly_match() -> None:
     assert exc_info.value.screenshot == b"inconsistent-screenshot"
 
 
-def test_initial_state_accepts_auth_game_after_initial_actions() -> None:
+def test_late_auth_game_preserves_initial_actions_and_candidate_time() -> None:
+    opening = _live_new_round_action(
+        step=1,
+        tiles=["1m"] * 13 + ["9s"],
+        operation=liqi_pb2.OptionalOperationList(
+            operation_list=[liqi_pb2.OptionalOperation(type=1)],
+        ),
+    )
+    auth_game = _auth_game()
+    later = opening.raw.observed_at + timedelta(seconds=1)
+    auth_game = replace(
+        auth_game,
+        raw=replace(
+            auth_game.raw,
+            request_observed_at=later,
+            response_observed_at=later,
+        ),
+    )
     screen = MatchScreen(
         context=ScreenContext(
             browser=BrowserControllerSpy(b"synthetic-screenshot"),
@@ -225,8 +245,8 @@ def test_initial_state_accepts_auth_game_after_initial_actions() -> None:
             account_state=SimpleNamespace(account_id=SELF_ACCOUNT_ID),
             sniffer_messages=_message_queue(
                 _live_action(),
-                _live_new_round_action(step=1),
-                _auth_game(),
+                opening,
+                auth_game,
             ),
         ),
     )
@@ -236,6 +256,14 @@ def test_initial_state_accepts_auth_game_after_initial_actions() -> None:
 
     assert state.round.events[0] == StartMatchEvent(action_step=0)
     assert isinstance(state.round.events[1], NewRoundEvent)
+    candidates = state.round.operation_candidates
+    assert candidates is not None
+    assert [
+        (operation.tile, operation.moqie)
+        for operation in candidates.operations
+        if isinstance(operation, DapaiOperation)
+    ] == [("1m", False), ("9s", False)]
+    assert screen._operation_candidates_observed_at == opening.raw.observed_at
 
 
 def test_get_state_logs_only_screen_and_api_name(
