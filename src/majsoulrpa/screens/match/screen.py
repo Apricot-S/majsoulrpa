@@ -348,11 +348,11 @@ class MatchScreen(Screen):
             try:
                 if await self._advance_terminal_event_screen(
                     event,
-                    deferred_exit_messages=(deferred_exit_messages),
+                    deferred_exit_messages=deferred_exit_messages,
                 ):
                     await self._click_result_confirmation_or_wait(
                         self.ROUND_RESULT_CONFIRM_TEMPLATE,
-                        deferred_exit_messages=(deferred_exit_messages),
+                        deferred_exit_messages=deferred_exit_messages,
                     )
             finally:
                 if deferred_exit_messages:
@@ -1197,7 +1197,7 @@ class MatchScreen(Screen):
         self,
         *,
         additional_progress_message_names: frozenset[str] = frozenset(),
-        deferred_exit_messages: (list[DecodedSnifferMessage] | None) = None,
+        deferred_exit_messages: list[DecodedSnifferMessage] | None = None,
         reject_confirm_new_round: bool = False,
         observed_message_names: set[str] | None = None,
     ) -> bool:
@@ -1315,7 +1315,7 @@ class MatchScreen(Screen):
         for template, reject_confirm_new_round in confirmations:
             if not await self._click_result_confirmation_or_wait(
                 template,
-                deferred_exit_messages=(deferred_exit_messages),
+                deferred_exit_messages=deferred_exit_messages,
                 reject_confirm_new_round=reject_confirm_new_round,
             ):
                 return False
@@ -1332,7 +1332,7 @@ class MatchScreen(Screen):
             if await self.click_template_if_present(template):
                 return True
             if await self._prepend_pending_action_while_waiting_for_ui(
-                deferred_exit_messages=(deferred_exit_messages),
+                deferred_exit_messages=deferred_exit_messages,
                 reject_confirm_new_round=reject_confirm_new_round,
             ):
                 # The confirmation screen can advance automatically
