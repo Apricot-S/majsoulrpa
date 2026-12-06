@@ -1,6 +1,7 @@
 import asyncio
 import logging
 from collections.abc import Sequence
+from dataclasses import replace
 from random import Random
 from types import SimpleNamespace
 
@@ -20,7 +21,10 @@ from majsoulrpa.assets.templates.match import (
     SEAT_INDICATOR_TEMPLATE_PATHS,
 )
 from majsoulrpa.presentation import Region
-from majsoulrpa.screens.errors import ScreenInconsistentMessageError
+from majsoulrpa.screens.errors import (
+    ScreenInconsistentMessageError,
+    ScreenInvalidArgumentError,
+)
 from majsoulrpa.screens.match import LiujuEvent, MatchScreen, NewRoundEvent
 from majsoulrpa.sniffer.events import DecodedSnifferMessage
 from majsoulrpa.sniffer.message_queue import SnifferMessageQueue
@@ -1091,6 +1095,33 @@ def test_next_round_screen_wait_resumes_after_timeout() -> None:
         assert updated.version == terminal.version + 1
         assert updated.round.generation == terminal.round.generation + 1
         assert browser.events.count("screenshot") == 2
+
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize(
+    "updates",
+    [{"match_id": "another-match"}, {"origin_id": 54321}],
+    ids=["foreign-match", "different-snapshot-at-same-version"],
+)
+def test_state_wait_rejects_invalid_snapshot_before_draining(
+    updates: dict[str, str | int],
+) -> None:
+    messages = _message_queue(_auth_game(), _live_new_round_action(step=0))
+    screen = _screen(BrowserControllerSpy(b"synthetic"), messages)
+
+    async def run() -> None:
+        await screen.before_callback()
+        initial = await screen.get_state()
+        invalid = replace(initial, **updates)
+        pending = _live_liuju_action(step=1, type_=1, seat=0)
+        messages.enqueue(pending)
+
+        with pytest.raises(ScreenInvalidArgumentError, match="history"):
+            await screen.wait_for_state_change(invalid)
+
+        assert messages.get_nowait() is pending
+        assert await screen.get_state() is initial
 
     asyncio.run(run())
 

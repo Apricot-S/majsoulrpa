@@ -327,7 +327,7 @@ class MatchScreen(Screen):
         self,
         state: MatchState,
     ) -> MatchState | None:
-        current = await self.get_state()
+        current = self._get_match_state()
         if (
             state.match_id != current.match_id
             or state.self_seat != current.self_seat
@@ -340,6 +340,7 @@ class MatchScreen(Screen):
             )
             raise ScreenInvalidArgumentError(msg, screenshot)
 
+        current = await self.get_state()
         if current.version > state.version:
             return current
         if self._is_round_terminal_state(current):

@@ -63,6 +63,10 @@ framework が試合終了として補完しない。早期 return を検出す�
 
 ### state 待機と自動進行
 
+`wait_for_state_change()` はキューを読む前に、保持中の状態を基準に引数を検証する。
+別対局の状態、現在より新しい version、同じ version で内容が異なる状態は
+`ScreenInvalidArgumentError` で拒否する。
+
 次局のイベントを適用した後に画面の確認が中断された場合、次の `get_state()` は
 次局の表示を確認してから状態を返す。`wait_for_state_change()` と `operate()` も
 状態取得を通じてこの確認を再開する。
